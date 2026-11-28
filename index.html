@@ -1,0 +1,3597 @@
+<!DOCTYPE html>
+<html lang="it" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MediaLog — Archivio Personale di Serie TV, Film, Anime, Libri e Manga</title>
+
+  <!-- Configurazione Web App / PWA (iOS, Android e Desktop) -->
+  <meta name="application-name" content="MediaLog" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MediaLog" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#090d16" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='50%25' stop-color='%238b5cf6'/%3E%3Cstop offset='100%25' stop-color='%23d946ef'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Cpath d='M160 128a32 32 0 0132-32h128a32 32 0 0132 32v288l-96-48-96 48V128z' fill='none' stroke='%23ffffff' stroke-width='36' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='50%25' stop-color='%238b5cf6'/%3E%3Cstop offset='100%25' stop-color='%23d946ef'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Cpath d='M160 128a32 32 0 0132-32h128a32 32 0 0132 32v288l-96-48-96 48V128z' fill='none' stroke='%23ffffff' stroke-width='36' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html, body {
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .pb-safe {
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24 md:pb-8 bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 selection:bg-indigo-500 selection:text-white">
+
+  <!-- ==================== INTESTAZIONE PRINCIPALE ==================== -->
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-2 sm:gap-3">
+      <!-- Logo & Titolo -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500 flex items-center justify-center text-white shadow-lg shadow-indigo-500/25 shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+          </svg>
+        </div>
+        <div class="truncate">
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-slate-900 to-slate-600 dark:from-white dark:to-slate-300 bg-clip-text text-transparent truncate">
+              MediaLog
+            </h1>
+            <span class="hidden xl:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+              App
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 truncate hidden sm:block">
+            Serie TV, Film, Anime, Libri e Manga
+          </p>
+        </div>
+      </div>
+
+      <!-- Barra Navigazione App Desktop -->
+      <nav aria-label="Navigazione principale app" class="hidden md:flex items-center gap-1 p-1 rounded-2xl bg-slate-100/90 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+        <button type="button" data-app-tab="library" class="app-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition">
+          Libreria
+        </button>
+        <button type="button" data-app-tab="active" class="app-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition">
+          In corso
+        </button>
+        <button type="button" data-app-tab="watchlist" class="app-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition">
+          Da iniziare
+        </button>
+        <button type="button" data-app-tab="stats" class="app-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition">
+          Statistiche
+        </button>
+      </nav>
+
+      <!-- Azioni Rapide Header -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Pulsante Sync Cloud JSONBin.io -->
+        <button
+          type="button"
+          id="btn-cloud-sync"
+          title="Sincronizzazione Cloud tra PC e Smartphone"
+          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold border border-slate-300/80 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-900 hover:border-indigo-500/50 text-slate-700 dark:text-slate-200 transition active:scale-95"
+        >
+          <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-slate-400 shrink-0"></span>
+          <span id="sync-status-label" class="whitespace-nowrap">Solo Locale</span>
+        </button>
+
+        <!-- Pulsante Scarica / Installa App -->
+        <button
+          type="button"
+          id="btn-install-app"
+          title="Scarica o Installa MediaLog come App"
+          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold border border-indigo-500/30 bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 transition active:scale-95"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+          </svg>
+          <span class="hidden sm:inline">App</span>
+        </button>
+
+        <!-- Esporta Backup JSON -->
+        <button
+          type="button"
+          id="btn-export"
+          title="Esporta Backup (.json)"
+          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900 hover:bg-slate-200/70 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition active:scale-95"
+        >
+          <svg class="w-4 h-4 text-slate-500 dark:text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+          </svg>
+          <span class="hidden lg:inline">Esporta JSON</span>
+        </button>
+
+        <!-- Importa Backup JSON -->
+        <label
+          for="input-import-file"
+          title="Importa Backup (.json)"
+          class="cursor-pointer inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900 hover:bg-slate-200/70 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition active:scale-95"
+        >
+          <svg class="w-4 h-4 text-slate-500 dark:text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M16 8l-4-4m0 0L8 8m4-4v12" />
+          </svg>
+          <span class="hidden lg:inline">Importa JSON</span>
+        </label>
+        <input type="file" id="input-import-file" accept=".json,application/json" class="hidden" />
+
+        <!-- Svuota Lista -->
+        <button
+          type="button"
+          id="btn-clear-all"
+          title="Svuota tutta la lista"
+          class="hidden sm:inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-medium border border-rose-500/25 bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 transition active:scale-95"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+          </svg>
+          <span class="hidden xl:inline">Svuota lista</span>
+        </button>
+
+        <!-- Selettore Tema Scuro/Chiaro -->
+        <button
+          type="button"
+          id="btn-theme-toggle"
+          aria-label="Cambia tema scuro o chiaro"
+          title="Cambia tema (Scuro / Chiaro)"
+          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900 hover:bg-slate-200/70 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition active:scale-95"
+        >
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m8.66-13.66l-.71.71M4.05 19.95l-.71.71M21 12h-1M4 12H3m16.66 7.95l-.71-.71M4.05 4.05l-.71-.71M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <!-- Pulsante Aggiungi Opera -->
+        <button
+          type="button"
+          id="btn-open-add"
+          class="hidden md:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 shadow-md shadow-indigo-600/25 transition active:scale-95"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          <span>Aggiungi</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== CONTENUTO PRINCIPALE ==================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-6">
+
+    <!-- ==================== VISTA 1: LIBRERIA & FILTRI ==================== -->
+    <div id="view-library" class="space-y-6">
+
+      <!-- 1. BARRA DELLE STATISTICHE E FILTRI RAPIDI (6 RIQUADRI CLICCABILI) -->
+      <section aria-label="Statistiche e filtri rapidi libreria" class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+            Panoramica &amp; Filtri Rapidi
+          </span>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 text-xs shadow-sm">
+            <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+            </svg>
+            <span class="text-slate-500 dark:text-slate-400 font-medium">Media voti:</span>
+            <strong id="stat-avg" class="font-extrabold text-slate-900 dark:text-white">—</strong>
+            <span class="text-slate-400">/ 10</span>
+          </div>
+        </div>
+
+        <!-- 6 Riquadri Cliccabili Allineati -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <button
+            type="button"
+            data-stat-filter="ALL"
+            class="stat-card text-left p-3.5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 hover:border-indigo-500/50 transition active:scale-[0.99] group"
+          >
+            <div class="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
+              <span>Totale</span>
+              <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+            </div>
+            <p id="stat-total" class="mt-1.5 text-2xl font-extrabold text-slate-900 dark:text-white group-hover:text-indigo-500 transition">0</p>
+          </button>
+
+          <button
+            type="button"
+            data-stat-filter="Da iniziare"
+            class="stat-card text-left p-3.5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 hover:border-violet-500/50 transition active:scale-[0.99] group"
+          >
+            <div class="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
+              <span>Da iniziare</span>
+              <span class="w-2 h-2 rounded-full bg-violet-500"></span>
+            </div>
+            <p id="stat-tostart" class="mt-1.5 text-2xl font-extrabold text-violet-600 dark:text-violet-400">0</p>
+          </button>
+
+          <button
+            type="button"
+            data-stat-filter="In corso"
+            class="stat-card text-left p-3.5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 hover:border-blue-500/50 transition active:scale-[0.99] group"
+          >
+            <div class="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
+              <span>In corso</span>
+              <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+            </div>
+            <p id="stat-watching" class="mt-1.5 text-2xl font-extrabold text-blue-600 dark:text-blue-400">0</p>
+          </button>
+
+          <button
+            type="button"
+            data-stat-filter="In pari"
+            class="stat-card text-left p-3.5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 hover:border-cyan-500/50 transition active:scale-[0.99] group"
+          >
+            <div class="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
+              <span>In pari</span>
+              <span class="w-2 h-2 rounded-full bg-cyan-500"></span>
+            </div>
+            <p id="stat-caughtup" class="mt-1.5 text-2xl font-extrabold text-cyan-600 dark:text-cyan-400">0</p>
+          </button>
+
+          <button
+            type="button"
+            data-stat-filter="Finito"
+            class="stat-card text-left p-3.5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 hover:border-emerald-500/50 transition active:scale-[0.99] group"
+          >
+            <div class="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
+              <span>Finiti</span>
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            </div>
+            <p id="stat-completed" class="mt-1.5 text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">0</p>
+          </button>
+
+          <button
+            type="button"
+            data-stat-filter="Droppato"
+            class="stat-card text-left p-3.5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 hover:border-rose-500/50 transition active:scale-[0.99] group"
+          >
+            <div class="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
+              <span>Droppati</span>
+              <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+            </div>
+            <p id="stat-dropped" class="mt-1.5 text-2xl font-extrabold text-rose-600 dark:text-rose-400">0</p>
+          </button>
+        </div>
+
+        <!-- Barra avviso esempi precaricati -->
+        <div id="examples-banner" class="hidden items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-xs sm:text-sm">
+          <div class="flex items-center gap-2 text-indigo-700 dark:text-indigo-300">
+            <svg class="w-4 h-4 shrink-0 text-indigo-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>Hai <strong id="examples-count">0</strong> opere di esempio nella libreria. Puoi modificarle o rimuoverle tutte in un clic.</span>
+          </div>
+          <button
+            type="button"
+            id="btn-clear-examples"
+            class="shrink-0 px-3 py-1.5 rounded-xl font-semibold text-xs bg-indigo-600 hover:bg-indigo-500 text-white transition active:scale-95"
+          >
+            Svuota esempi
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. BARRA FILTRI AVANZATA E RICERCA -->
+      <section aria-label="Filtri e ricerca" class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 space-y-4 shadow-sm">
+        <!-- Riga 1: Pillole Categorie -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" id="category-pills"></div>
+
+        <!-- Riga 2: Ricerca + Tendine Filtri + Ordinamento -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
+          <!-- Ricerca Istantanea -->
+          <div class="relative lg:col-span-4">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+            <input
+              type="text"
+              id="filter-search"
+              placeholder="Cerca titolo, recensione o progresso..."
+              class="w-full pl-10 pr-9 py-2.5 rounded-xl text-sm bg-slate-100/80 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition placeholder:text-slate-400"
+            />
+            <button
+              type="button"
+              id="btn-clear-search"
+              title="Cancella ricerca"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Filtro: Il mio stato -->
+          <div class="lg:col-span-2">
+            <select
+              id="filter-my-status"
+              aria-label="Filtra per il mio stato"
+              class="w-full px-3 py-2.5 rounded-xl text-sm bg-slate-100/80 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition"
+            >
+              <option value="ALL">Il mio stato: Tutti</option>
+              <option value="Da iniziare">Da iniziare</option>
+              <option value="In corso">In corso</option>
+              <option value="In pari">In pari</option>
+              <option value="Finito">Finito</option>
+              <option value="Droppato">Droppato</option>
+            </select>
+          </div>
+
+          <!-- Filtro: Stato dell'opera -->
+          <div class="lg:col-span-2">
+            <select
+              id="filter-work-status"
+              aria-label="Filtra per stato dell'opera"
+              class="w-full px-3 py-2.5 rounded-xl text-sm bg-slate-100/80 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition"
+            >
+              <option value="ALL">Uscita opera: Tutte</option>
+              <option value="Finito per sempre">Finito per sempre</option>
+              <option value="Deve ancora uscire qualcosa">Deve ancora uscire qualcosa</option>
+              <option value="In pausa">In pausa</option>
+              <option value="Non ancora uscito">Non ancora uscito</option>
+            </select>
+          </div>
+
+          <!-- Filtro: Parola chiave (1 parola) -->
+          <div class="lg:col-span-2">
+            <select
+              id="filter-tag"
+              aria-label="Filtra per parola chiave"
+              class="w-full px-3 py-2.5 rounded-xl text-sm bg-slate-100/80 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition"
+            >
+              <option value="ALL">Parola: Tutte</option>
+            </select>
+          </div>
+
+          <!-- Ordinamento -->
+          <div class="lg:col-span-2">
+            <select
+              id="filter-sort"
+              aria-label="Ordina opere"
+              class="w-full px-3 py-2.5 rounded-xl text-sm bg-slate-100/80 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition"
+            >
+              <option value="recent">Ordina: Ultimi aggiornati</option>
+              <option value="rating_desc">Ordina: Voto più alto</option>
+              <option value="rating_asc">Ordina: Voto più basso</option>
+              <option value="title_asc">Ordina: Titolo (A-Z)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Riepilogo Risultati e Reset Filtri -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-slate-500 dark:text-slate-400">
+          <p id="results-counter">Visualizzazione di 0 opere</p>
+          <button
+            type="button"
+            id="btn-reset-filters"
+            class="hidden inline-flex items-center gap-1 font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>Azzera tutti i filtri</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. GRIGLIA DELLE SCHEDE (CARDS) -->
+      <section aria-label="Elenco opere">
+        <div id="cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+        <!-- Stato Vuoto -->
+        <div id="empty-state" class="hidden flex-col items-center justify-center text-center py-16 px-4 rounded-3xl bg-white dark:bg-slate-900/60 border border-dashed border-slate-300 dark:border-slate-800">
+          <div class="w-16 h-16 rounded-2xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center mb-4">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+            </svg>
+          </div>
+          <h2 id="empty-title" class="text-lg font-bold text-slate-900 dark:text-white">Nessuna opera trovata</h2>
+          <p id="empty-subtitle" class="mt-1 max-w-md text-sm text-slate-500 dark:text-slate-400">
+            Prova a modificare i filtri di ricerca oppure aggiungi una nuova Serie TV, Film, Anime, Libro o Manga alla tua collezione.
+          </p>
+          <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              id="btn-empty-reset"
+              class="hidden px-4 py-2.5 rounded-xl text-sm font-medium border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+            >
+              Azzera filtri
+            </button>
+            <button
+              type="button"
+              id="btn-empty-add"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 shadow-md shadow-indigo-600/20 transition"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              <span>Aggiungi la tua prima opera</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- Fine #view-library -->
+
+    <!-- ==================== VISTA 2: STATISTICHE & GESTIONE APP ==================== -->
+    <section id="view-stats" aria-label="Statistiche dettagliate libreria" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Statistiche &amp; Panoramica</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Analisi completa delle opere catalogate, Sync Cloud e gestione backup</p>
+        </div>
+        <button
+          type="button"
+          id="btn-stats-install"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 shadow-md shadow-indigo-600/25 transition active:scale-95"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+          </svg>
+          <span>Scarica / Installa App</span>
+        </button>
+      </div>
+
+      <!-- KPI Principali -->
+      <div id="stats-kpi-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+
+      <!-- Due Colonne: Distribuzione Categorie + Distribuzione Stati -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 space-y-4">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Opere &amp; Media Voti per Categoria
+          </h3>
+          <div id="stats-categories-list" class="space-y-3.5"></div>
+        </div>
+
+        <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 space-y-4">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Stato di Avanzamento
+          </h3>
+          <div id="stats-statuses-list" class="space-y-3.5"></div>
+        </div>
+      </div>
+
+      <!-- Top Opere Preferite + Gestione Dati & Cloud -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 p-5 sm:p-6 rounded-3xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 space-y-4">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Le tue Opere con Voto più Alto
+          </h3>
+          <div id="stats-top-rated" class="space-y-2.5"></div>
+        </div>
+
+        <div class="lg:col-span-5 p-5 sm:p-6 rounded-3xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Sync Cloud &amp; Sicurezza Archivio
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Collega il tuo account gratuito <strong>JSONBin.io</strong> per sincronizzare automaticamente modifiche, voti e progressi tra <strong>PC e Smartphone</strong>, oppure scarica un backup <strong>.json</strong>.
+            </p>
+          </div>
+          <div class="grid grid-cols-1 gap-2.5 pt-2">
+            <button
+              type="button"
+              id="btn-stats-sync"
+              class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 transition"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+              </svg>
+              <span>Configura / Gestisci Sync Cloud</span>
+            </button>
+            <button
+              type="button"
+              id="btn-stats-export"
+              class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 transition"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+              </svg>
+              <span>Scarica Backup (.json)</span>
+            </button>
+            <button
+              type="button"
+              id="btn-stats-clear"
+              class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/20 transition"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+              <span>Svuota tutta la lista</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== BARRA DI NAVIGAZIONE INFERIORE (DOCK APP MOBILE) ==================== -->
+  <nav
+    id="bottom-nav"
+    aria-label="Barra di navigazione app"
+    class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/90 dark:bg-slate-950/90 backdrop-blur-lg border-t border-slate-200/80 dark:border-slate-800/80 pb-safe"
+  >
+    <div class="grid grid-cols-5 items-center h-16 px-2 max-w-lg mx-auto">
+      <button type="button" data-app-tab="library" class="dock-tab-btn flex flex-col items-center justify-center gap-1 py-1 text-[11px] font-semibold transition active:scale-95">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+        </svg>
+        <span>Libreria</span>
+      </button>
+
+      <button type="button" data-app-tab="active" class="dock-tab-btn flex flex-col items-center justify-center gap-1 py-1 text-[11px] font-semibold transition active:scale-95">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span>In corso</span>
+      </button>
+
+      <div class="flex items-center justify-center">
+        <button
+          type="button"
+          id="btn-dock-add"
+          aria-label="Aggiungi nuova opera"
+          class="-mt-5 w-13 h-13 p-3.5 rounded-2xl bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500 text-white shadow-lg shadow-indigo-600/35 flex items-center justify-center transition active:scale-90"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+        </button>
+      </div>
+
+      <button type="button" data-app-tab="watchlist" class="dock-tab-btn flex flex-col items-center justify-center gap-1 py-1 text-[11px] font-semibold transition active:scale-95">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+        </svg>
+        <span>Da iniziare</span>
+      </button>
+
+      <button type="button" data-app-tab="stats" class="dock-tab-btn flex flex-col items-center justify-center gap-1 py-1 text-[11px] font-semibold transition active:scale-95">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+        </svg>
+        <span>Statistiche</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MODALE AGGIUNGI / MODIFICA OPERA ==================== -->
+  <div
+    id="modal-form"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-form-title"
+    class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-950/75 backdrop-blur-sm p-3 sm:p-6"
+  >
+    <div class="min-h-full flex items-center justify-center">
+      <div class="relative w-full max-w-2xl rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+        <!-- Header Modale -->
+        <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-slate-200 dark:border-slate-800">
+          <div>
+            <h2 id="modal-form-title" class="text-lg font-extrabold text-slate-900 dark:text-white">Aggiungi Nuova Opera</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Compila i dettagli per tracciare progresso, stato e valutazione</p>
+          </div>
+          <button
+            type="button"
+            data-close-modal="modal-form"
+            aria-label="Chiudi modale"
+            class="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Form -->
+        <form id="entry-form" class="p-5 sm:p-6 space-y-5 max-h-[82vh] overflow-y-auto">
+          <input type="hidden" id="field-id" />
+
+          <!-- Titolo (Obbligatorio) -->
+          <div>
+            <label for="field-title" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              Titolo dell'opera <span class="text-rose-500">*</span>
+            </label>
+            <input
+              type="text"
+              id="field-title"
+              required
+              maxlength="140"
+              placeholder="Es. Breaking Bad, Frieren, Dune, Berserk..."
+              class="w-full px-4 py-2.5 rounded-xl text-sm font-medium bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition"
+            />
+            <p id="error-title" class="hidden mt-1 text-xs font-medium text-rose-500">Inserisci il titolo dell'opera.</p>
+          </div>
+
+          <!-- Categoria (Obbligatoria) -->
+          <div>
+            <span class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+              Categoria <span class="text-rose-500">*</span>
+            </span>
+            <div id="field-category-group" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
+          </div>
+
+          <!-- Voto da 0 a 10 -->
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200/80 dark:border-slate-800 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="field-rating-slider" class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Voto Personale (0 – 10)
+              </label>
+              <label class="inline-flex items-center gap-2 cursor-pointer select-none text-xs font-medium text-slate-600 dark:text-slate-300">
+                <input
+                  type="checkbox"
+                  id="field-unrated"
+                  class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900"
+                />
+                <span>Non ancora votato</span>
+              </label>
+            </div>
+
+            <div id="rating-controls" class="flex items-center gap-3 sm:gap-4 transition-opacity">
+              <input
+                type="range"
+                id="field-rating-slider"
+                min="0"
+                max="10"
+                step="0.5"
+                value="8"
+                class="w-full h-2 rounded-lg appearance-none cursor-pointer bg-slate-200 dark:bg-slate-800 accent-indigo-600"
+              />
+              <input
+                type="number"
+                id="field-rating-number"
+                min="0"
+                max="10"
+                step="0.5"
+                value="8.0"
+                aria-label="Voto numerico"
+                class="w-20 px-2.5 py-1.5 rounded-xl text-center text-sm font-bold bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:border-indigo-500 outline-none"
+              />
+              <div id="rating-preview-badge" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-extrabold border">
+                8.0
+              </div>
+            </div>
+
+            <!-- Tasti Rapidi Voto -->
+            <div id="quick-rating-buttons" class="flex flex-wrap items-center gap-1.5 pt-0.5 transition-opacity">
+              <span class="text-[11px] font-medium text-slate-400 mr-1">Rapidi:</span>
+              <button type="button" data-quick-rating="5" class="px-2 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 transition">5.0</button>
+              <button type="button" data-quick-rating="6" class="px-2 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 transition">6.0</button>
+              <button type="button" data-quick-rating="7" class="px-2 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 transition">7.0</button>
+              <button type="button" data-quick-rating="7.5" class="px-2 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 transition">7.5</button>
+              <button type="button" data-quick-rating="8" class="px-2 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 transition">8.0</button>
+              <button type="button" data-quick-rating="8.5" class="px-2 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 transition">8.5</button>
+              <button type="button" data-quick-rating="9" class="px-2 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 transition">9.0</button>
+              <button type="button" data-quick-rating="9.5" class="px-2 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 transition">9.5</button>
+              <button type="button" data-quick-rating="10" class="px-2 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 transition">10</button>
+            </div>
+          </div>
+
+          <!-- Descrizione Corta (1 parola predefinita o personalizzata) -->
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200/80 dark:border-slate-800 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Descrizione corta (1 parola chiave)
+              </span>
+              <div id="selected-word-badge-wrap" class="flex items-center gap-1.5"></div>
+            </div>
+
+            <!-- Pillole parole predefinite -->
+            <div id="predefined-words-grid" class="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto pr-1"></div>
+
+            <!-- Parola singola personalizzata -->
+            <div class="flex items-center gap-2 pt-1">
+              <input
+                type="text"
+                id="field-custom-word"
+                maxlength="24"
+                placeholder="Parola personalizzata (es. Geniale, Teso...)"
+                class="flex-1 px-3.5 py-2 rounded-xl text-xs sm:text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:border-indigo-500 outline-none transition"
+              />
+              <button
+                type="button"
+                id="btn-apply-custom-word"
+                class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white text-slate-700 dark:text-slate-200 transition"
+              >
+                Usa parola
+              </button>
+            </div>
+          </div>
+
+          <!-- Due Colonne: Il mio stato + Stato dell'opera (nascosto per Film) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div id="my-status-wrapper">
+              <label for="field-my-status" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+                Il mio stato (Progresso)
+              </label>
+              <select
+                id="field-my-status"
+                class="w-full px-3.5 py-2.5 rounded-xl text-sm font-medium bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 focus:border-indigo-500 outline-none transition"
+              >
+                <option value="Da iniziare">Da iniziare (In lista)</option>
+                <option value="In corso">In corso (Lo sto guardando / leggendo)</option>
+                <option value="In pari">In pari (Tutto ciò che è uscito finora)</option>
+                <option value="Finito">Finito (Completato)</option>
+                <option value="Droppato">Droppato (Abbandonato)</option>
+              </select>
+            </div>
+
+            <div id="work-status-wrapper">
+              <label for="field-work-status" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+                Stato dell'opera (Uscita)
+              </label>
+              <select
+                id="field-work-status"
+                class="w-full px-3.5 py-2.5 rounded-xl text-sm font-medium bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 focus:border-indigo-500 outline-none transition"
+              >
+                <option value="Finito per sempre">Finito per sempre (Concluso)</option>
+                <option value="Deve ancora uscire qualcosa">Deve ancora uscire qualcosa (Continua)</option>
+                <option value="In pausa">In pausa (Hiatus / Sospeso)</option>
+                <option value="Non ancora uscito">Non ancora uscito (Annunciato)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Progresso Opzionale -->
+          <div>
+            <label for="field-progress" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              Progresso attuale <span class="font-normal normal-case text-slate-400">(opzionale)</span>
+            </label>
+            <input
+              type="text"
+              id="field-progress"
+              maxlength="60"
+              placeholder="es. S2 E05 o Ep. 12/24"
+              class="w-full px-4 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 focus:border-indigo-500 outline-none transition"
+            />
+          </div>
+
+          <!-- Descrizione Lunga -->
+          <div>
+            <label for="field-description" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              Descrizione lunga / Recensione e note personali
+            </label>
+            <textarea
+              id="field-description"
+              rows="4"
+              placeholder="Scrivi le tue impressioni, la trama, i punti di forza, i difetti o dove eri rimasto..."
+              class="w-full px-4 py-3 rounded-xl text-sm bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition resize-y"
+            ></textarea>
+          </div>
+
+          <!-- Pulsanti Azione Form -->
+          <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 pt-2 border-t border-slate-200 dark:border-slate-800">
+            <button
+              type="button"
+              data-close-modal="modal-form"
+              class="w-full sm:w-auto px-5 py-2.5 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+            >
+              Annulla
+            </button>
+            <button
+              type="submit"
+              class="w-full sm:w-auto px-6 py-2.5 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 shadow-lg shadow-indigo-600/25 transition active:scale-95"
+            >
+              Salva Opera
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODALE DETTAGLIO OPERA (LETTURA COMPLETA) ==================== -->
+  <div
+    id="modal-detail"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="detail-title"
+    class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-950/75 backdrop-blur-sm p-3 sm:p-6"
+  >
+    <div class="min-h-full flex items-center justify-center">
+      <div class="relative w-full max-w-2xl rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+        <div id="detail-accent-bar" class="h-2 w-full bg-gradient-to-r from-indigo-500 to-violet-600"></div>
+
+        <div class="p-5 sm:p-7 space-y-5 max-h-[85vh] overflow-y-auto">
+          <!-- Header Dettaglio -->
+          <div class="flex items-start justify-between gap-4">
+            <div class="space-y-2 min-w-0">
+              <div id="detail-badges-top" class="flex flex-wrap items-center gap-2"></div>
+              <h2 id="detail-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-tight break-words"></h2>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <div id="detail-rating" class="px-3.5 py-2 rounded-2xl text-base sm:text-lg font-black border"></div>
+              <button
+                type="button"
+                data-close-modal="modal-detail"
+                aria-label="Chiudi dettaglio"
+                class="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+              >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Stato attuale, Parola chiave e Progresso -->
+          <div id="detail-meta-row" class="flex flex-wrap items-center gap-2 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200/80 dark:border-slate-800"></div>
+
+          <!-- Cambio Stato Rapido al Volo -->
+          <div class="space-y-2">
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+              Cambia stato rapidamente
+            </span>
+            <div id="detail-quick-status" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <!-- Descrizione Lunga Completa -->
+          <div class="space-y-2">
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+              Descrizione &amp; Note Personali
+            </span>
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200/80 dark:border-slate-800">
+              <p id="detail-description" class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed whitespace-pre-line"></p>
+            </div>
+          </div>
+
+          <!-- Footer Dettaglio -->
+          <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <span id="detail-dates" class="text-xs text-slate-400"></span>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                id="btn-detail-delete"
+                class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-rose-600 dark:text-rose-400 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 transition"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+                <span>Elimina</span>
+              </button>
+              <button
+                type="button"
+                id="btn-detail-edit"
+                class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 shadow-md shadow-indigo-600/20 transition"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                </svg>
+                <span>Modifica</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODALE CONFERMA AZIONI ==================== -->
+  <div
+    id="modal-confirm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="confirm-title"
+    class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-950/75 backdrop-blur-sm p-4"
+  >
+    <div class="min-h-full flex items-center justify-center">
+      <div class="relative w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl space-y-4">
+        <h3 id="confirm-title" class="text-lg font-extrabold text-slate-900 dark:text-white">Conferma</h3>
+        <p id="confirm-message" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+        <div id="confirm-actions" class="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 pt-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODALE SINCRONIZZAZIONE CLOUD (JSONBIN.IO API V3) ==================== -->
+  <div
+    id="modal-sync"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="sync-modal-title"
+    class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-950/75 backdrop-blur-sm p-4"
+  >
+    <div class="min-h-full flex items-center justify-center">
+      <div class="relative w-full max-w-xl rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
+        <!-- Header Modale Sync -->
+        <div class="flex items-start justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+              </svg>
+            </div>
+            <div>
+              <h3 id="sync-modal-title" class="text-lg font-extrabold text-slate-900 dark:text-white">Sincronizzazione Cloud (PC ↔ Mobile)</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Sincronizzazione automatica bidirezionale tramite JSONBin.io</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            data-close-modal="modal-sync"
+            aria-label="Chiudi finestra sincronizzazione"
+            class="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- ==================== A) STATO NON ANCORA COLLEGATO ==================== -->
+        <div id="sync-view-setup" class="space-y-4">
+          <!-- Guida rapida in 2 passi -->
+          <div class="p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 space-y-2">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
+              Come ottenere la chiave gratuita (2 passi, 1 minuto)
+            </p>
+            <ol class="list-decimal list-inside text-xs text-slate-700 dark:text-slate-300 space-y-1 leading-relaxed">
+              <li>Registrati gratuitamente su <a href="https://jsonbin.io" target="_blank" rel="noopener noreferrer" class="font-bold underline text-indigo-600 dark:text-indigo-400">jsonbin.io</a> (anche con account Google o GitHub).</li>
+              <li>Apri il menu <strong>API Keys</strong> nel tuo profilo e copia la tua <strong>X-Master-Key</strong>.</li>
+            </ol>
+          </div>
+
+          <!-- Selettore Tab Setup -->
+          <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+            <button
+              type="button"
+              id="tab-sync-create"
+              class="px-3 py-2 rounded-xl text-xs font-bold transition bg-white dark:bg-slate-800 text-indigo-600 dark:text-white shadow-sm"
+            >
+              1. Primo Dispositivo (Crea Cloud)
+            </button>
+            <button
+              type="button"
+              id="tab-sync-link"
+              class="px-3 py-2 rounded-xl text-xs font-bold transition text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+            >
+              2. Secondo Dispositivo (Collega)
+            </button>
+          </div>
+
+          <!-- OPZIONE 1: PRIMO DISPOSITIVO - CREA CLOUD -->
+          <div id="panel-sync-create" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/90 border border-slate-200 dark:border-slate-800 space-y-3.5">
+            <div class="space-y-1">
+              <label for="input-create-master-key" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                Incolla qui la tua X-Master-Key di JSONBin.io
+              </label>
+              <input
+                type="text"
+                id="input-create-master-key"
+                placeholder="es. $2a$10$..."
+                class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-mono bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:border-indigo-500 outline-none"
+              />
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+              Verrà creato automaticamente un archivio privato <strong>MediaLog</strong> sul tuo account JSONBin e caricata tutta la tua libreria attuale.
+            </p>
+            <button
+              type="button"
+              id="btn-create-cloud-bin"
+              class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-xs sm:text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-500 shadow-md shadow-indigo-600/20 transition active:scale-95"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+              </svg>
+              <span>Crea Archivio Cloud &amp; Carica Libreria</span>
+            </button>
+          </div>
+
+          <!-- OPZIONE 2: SECONDO DISPOSITIVO - COLLEGA -->
+          <div id="panel-sync-link" class="hidden p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/90 border border-slate-200 dark:border-slate-800 space-y-4">
+            <div class="space-y-1.5">
+              <label for="input-quick-sync-code" class="block text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                Opzione Veloce: Codice Rapido Dispositivo
+              </label>
+              <input
+                type="text"
+                id="input-quick-sync-code"
+                placeholder="Incolla qui il Codice Rapido copiato dal primo dispositivo..."
+                class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-mono bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:border-emerald-500 outline-none"
+              />
+            </div>
+
+            <div class="relative flex items-center justify-center">
+              <div class="border-t border-slate-200 dark:border-slate-800 w-full"></div>
+              <span class="px-3 text-[11px] font-bold uppercase text-slate-400 bg-slate-50 dark:bg-slate-950">oppure</span>
+              <div class="border-t border-slate-200 dark:border-slate-800 w-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="space-y-1">
+                <label for="input-link-master-key" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  X-Master-Key
+                </label>
+                <input
+                  type="text"
+                  id="input-link-master-key"
+                  placeholder="$2a$10$..."
+                  class="w-full px-3 py-2 rounded-xl text-xs font-mono bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:border-indigo-500 outline-none"
+                />
+              </div>
+              <div class="space-y-1">
+                <label for="input-link-bin-id" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Bin ID Archivio
+                </label>
+                <input
+                  type="text"
+                  id="input-link-bin-id"
+                  placeholder="es. 6749a8b2e41b..."
+                  class="w-full px-3 py-2 rounded-xl text-xs font-mono bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:border-indigo-500 outline-none"
+                />
+              </div>
+            </div>
+
+            <button
+              type="button"
+              id="btn-link-cloud-bin"
+              class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-xs sm:text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-500 shadow-md shadow-emerald-600/20 transition active:scale-95"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10" />
+              </svg>
+              <span>Collega &amp; Scarica Libreria</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ==================== B) STATO GIÀ COLLEGATO ==================== -->
+        <div id="sync-view-connected" class="hidden space-y-4">
+          <!-- Stato & Dettagli Archivio -->
+          <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 flex flex-wrap items-center justify-between gap-3">
+            <div class="space-y-0.5">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                <span class="text-sm font-extrabold text-emerald-700 dark:text-emerald-300">Cloud Attivo &amp; Sincronizzato</span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-300">
+                ID Archivio: <code id="connected-bin-id" class="font-mono font-bold text-slate-900 dark:text-white">—</code>
+              </p>
+            </div>
+            <div class="text-right">
+              <span class="block text-[10px] uppercase tracking-wider font-bold text-slate-400">Ultima sincronizzazione</span>
+              <strong id="connected-last-sync" class="text-xs font-bold text-slate-800 dark:text-slate-200">—</strong>
+            </div>
+          </div>
+
+          <!-- Riquadro Codice Rapido per altro dispositivo -->
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5">
+            <label for="display-quick-sync-code" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+              Codice Rapido per Smartphone / PC
+            </label>
+            <div class="flex items-center gap-2">
+              <input
+                type="text"
+                id="display-quick-sync-code"
+                readonly
+                class="w-full px-3 py-2 rounded-xl text-xs font-mono bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 select-all outline-none"
+              />
+              <button
+                type="button"
+                id="btn-copy-quick-code"
+                class="shrink-0 px-4 py-2 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 transition active:scale-95"
+              >
+                Copia Codice
+              </button>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+              Incolla questo codice nell'altro dispositivo (tab <strong>Secondo Dispositivo</strong>): ogni aggiunta, voto o avanzamento <code>+1</code> si aggiornerà automaticamente su entrambi.
+            </p>
+          </div>
+
+          <!-- Azioni Manuali & Disconnessione -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              id="btn-sync-now"
+              class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-500 transition active:scale-95"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              <span>Sincronizza Ora (Aggiorna)</span>
+            </button>
+
+            <button
+              type="button"
+              id="btn-force-push"
+              class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-indigo-700 dark:text-indigo-300 bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/25 transition active:scale-95"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+              </svg>
+              <span>Forza Invio al Cloud</span>
+            </button>
+          </div>
+
+          <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+            <span class="text-[11px] text-slate-400">Sync automatico attivo ad ogni modifica</span>
+            <button
+              type="button"
+              id="btn-disconnect-cloud"
+              class="text-xs font-bold text-rose-600 dark:text-rose-400 hover:underline"
+            >
+              Disconnetti Cloud
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODALE INSTALLA / SCARICA COME APP ==================== -->
+  <div
+    id="modal-install"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="install-modal-title"
+    class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-950/75 backdrop-blur-sm p-4"
+  >
+    <div class="min-h-full flex items-center justify-center">
+      <div class="relative w-full max-w-lg rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl space-y-5">
+        <div class="flex items-start justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500 flex items-center justify-center text-white shadow-lg shadow-indigo-500/25 shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+              </svg>
+            </div>
+            <div>
+              <h3 id="install-modal-title" class="text-lg font-extrabold text-slate-900 dark:text-white">Scarica &amp; Installa MediaLog</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Usa MediaLog come Web App su iPhone, Android e PC</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            data-close-modal="modal-install"
+            aria-label="Chiudi finestra installazione"
+            class="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Scarica file standalone -->
+        <div class="p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 space-y-2.5">
+          <p class="text-xs sm:text-sm font-bold text-indigo-800 dark:text-indigo-200">
+            Scarica l'App completa in un unico file
+          </p>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            Salva <strong>MediaLog.html</strong> sul tuo PC o smartphone per aprirlo quando vuoi, oppure ospitalo gratuitamente online (es. Tiiny.host, Netlify Drop o GitHub Pages) per installarlo con icona sulla schermata Home.
+          </p>
+          <button
+            type="button"
+            id="btn-download-html"
+            class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-500 shadow-md shadow-indigo-600/20 transition active:scale-95"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+            </svg>
+            <span>Scarica file App (MediaLog.html)</span>
+          </button>
+        </div>
+
+        <!-- Pulsante installazione diretta (se supportato dal browser su HTTPS) -->
+        <div id="native-install-box" class="hidden p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-between gap-3">
+          <p class="text-xs sm:text-sm font-medium text-emerald-800 dark:text-emerald-200">
+            Installazione rapida disponibile su questo browser!
+          </p>
+          <button
+            type="button"
+            id="btn-trigger-native-install"
+            class="shrink-0 px-4 py-2 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500 shadow-md transition active:scale-95"
+          >
+            Installa ora
+          </button>
+        </div>
+
+        <!-- Guide per dispositivo -->
+        <div class="space-y-2 text-xs text-slate-600 dark:text-slate-300">
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800">
+            <p class="font-bold text-slate-900 dark:text-white">iPhone / iPad (Safari)</p>
+            <p class="mt-0.5">Tocca l'icona <strong>Condividi</strong> in basso e seleziona <strong>"Aggiungi alla schermata Home"</strong>.</p>
+          </div>
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800">
+            <p class="font-bold text-slate-900 dark:text-white">Android (Chrome)</p>
+            <p class="mt-0.5">Apri il menu <strong>⋮</strong> in alto a destra e tocca <strong>"Installa app"</strong> o <strong>"Aggiungi a schermata Home"</strong>.</p>
+          </div>
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800">
+            <p class="font-bold text-slate-900 dark:text-white">PC / Mac (Chrome / Edge)</p>
+            <p class="mt-0.5">Clicca sull'icona di installazione nella barra degli indirizzi oppure apri il file scaricato e collega <strong>Sync Cloud</strong>.</p>
+          </div>
+        </div>
+
+        <div class="flex justify-end pt-1">
+          <button
+            type="button"
+            data-close-modal="modal-install"
+            class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900 transition active:scale-95"
+          >
+            Ho capito
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== NOTIFICHE TOAST ==================== -->
+  <div id="toast-container" aria-live="polite" class="fixed bottom-20 md:bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ==================== LOGICA APPLICAZIONE JAVASCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+       * 1. COSTANTI, STORAGE E CONFIGURAZIONI
+       * -------------------------------------------------------------------- */
+      const STORAGE_ENTRIES_KEY = 'medialog_entries_v1';
+      const STORAGE_THEME_KEY = 'medialog_theme_v1';
+      const STORAGE_CLOUD_KEY = 'medialog_cloud_jsonbin_v1';
+      const JSONBIN_API_BASE = 'https://api.jsonbin.io/v3/b';
+
+      const CATEGORIES = ['Serie TV', 'Film', 'Anime', 'Libri', 'Manga'];
+
+      const CATEGORY_PROGRESS_PLACEHOLDERS = {
+        'Film': 'es. 1h 20m / 2h 15m (opzionale)',
+        'Serie TV': 'es. S2 E05 o Ep. 12/24',
+        'Anime': 'es. S2 E05 o Ep. 12/24',
+        'Libri': 'es. Pag. 180 / 420',
+        'Manga': 'es. Cap. 112 / Vol. 12'
+      };
+
+      const PREDEFINED_WORDS = [
+        'Capolavoro', 'Epico', 'Coinvolgente', 'Geniale', 'Emozionante',
+        'Divertente', 'Intrigante', 'Rilassante', 'Discreto', 'Lento',
+        'Sopravvalutato', 'Deludente', 'Noioso', 'Droppabile'
+      ];
+
+      const CATEGORY_META = {
+        'Serie TV': {
+          badgeClass: 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/25',
+          barClass: 'from-sky-500 to-blue-600',
+          icon: '<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" /><path stroke-linecap="round" stroke-linejoin="round" d="M17 2l-5 5-5-5" /></svg>'
+        },
+        'Film': {
+          badgeClass: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/25',
+          barClass: 'from-amber-500 to-orange-600',
+          icon: '<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" /><path stroke-linecap="round" stroke-linejoin="round" d="M7 4v16M17 4v16M2 9h5M2 15h5M17 9h5M17 15h5" /></svg>'
+        },
+        'Anime': {
+          badgeClass: 'bg-fuchsia-500/15 text-fuchsia-700 dark:text-fuchsia-300 border-fuchsia-500/25',
+          barClass: 'from-fuchsia-500 to-purple-600',
+          icon: '<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" /></svg>'
+        },
+        'Libri': {
+          badgeClass: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/25',
+          barClass: 'from-emerald-500 to-teal-600',
+          icon: '<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>'
+        },
+        'Manga': {
+          badgeClass: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/25',
+          barClass: 'from-rose-500 to-pink-600',
+          icon: '<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>'
+        }
+      };
+
+      const MY_STATUS_META = {
+        'Da iniziare': {
+          badgeClass: 'bg-violet-500/15 text-violet-700 dark:text-violet-300 border-violet-500/25',
+          dotClass: 'bg-violet-500'
+        },
+        'In corso': {
+          badgeClass: 'bg-blue-500/15 text-blue-700 dark:text-blue-300 border-blue-500/25',
+          dotClass: 'bg-blue-500'
+        },
+        'In pari': {
+          badgeClass: 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border-cyan-500/25',
+          dotClass: 'bg-cyan-500'
+        },
+        'Finito': {
+          badgeClass: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/25',
+          dotClass: 'bg-emerald-500'
+        },
+        'Droppato': {
+          badgeClass: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/25',
+          dotClass: 'bg-rose-500'
+        }
+      };
+
+      const WORK_STATUS_META = {
+        'Finito per sempre': {
+          shortLabel: 'Finito per sempre',
+          badgeClass: 'bg-slate-500/10 text-slate-600 dark:text-slate-300 border-slate-400/25',
+          icon: '<svg class="w-3 h-3 shrink-0 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>'
+        },
+        'Deve ancora uscire qualcosa': {
+          shortLabel: 'Deve uscire altro',
+          badgeClass: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/25',
+          icon: '<svg class="w-3 h-3 shrink-0 text-amber-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>'
+        },
+        'In pausa': {
+          shortLabel: 'In pausa',
+          badgeClass: 'bg-orange-500/15 text-orange-700 dark:text-orange-300 border-orange-500/25',
+          icon: '<svg class="w-3 h-3 shrink-0 text-orange-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 9v6m4-6v6" /></svg>'
+        },
+        'Non ancora uscito': {
+          shortLabel: 'Non uscito',
+          badgeClass: 'bg-purple-500/15 text-purple-700 dark:text-purple-300 border-purple-500/25',
+          icon: '<svg class="w-3 h-3 shrink-0 text-purple-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>'
+        }
+      };
+
+      const DEFAULT_EXAMPLES = [
+        {
+          id: 'ex-1',
+          title: 'Breaking Bad',
+          category: 'Serie TV',
+          rating: 9.8,
+          shortWord: 'Capolavoro',
+          myStatus: 'Finito',
+          workStatus: 'Finito per sempre',
+          progress: '5 Stagioni / 62 Episodi',
+          description: 'Evoluzione straordinaria di Walter White da professore di chimica a signore della droga. Scrittura chirurgica, tensione costante e un finale perfetto.',
+          isExample: true,
+          createdAt: Date.now() - 500000,
+          updatedAt: Date.now() - 500000
+        },
+        {
+          id: 'ex-2',
+          title: 'Frieren - Oltre la fine del viaggio',
+          category: 'Anime',
+          rating: 9.5,
+          shortWord: 'Emozionante',
+          myStatus: 'In pari',
+          workStatus: 'Deve ancora uscire qualcosa',
+          progress: 'Stagione 1 (Ep. 28/28)',
+          description: 'Un fantasy malinconico e poetico sul valore del tempo e dei legami umani, con animazioni spettacolari nei combattimenti e una colonna sonora meravigliosa.',
+          isExample: true,
+          createdAt: Date.now() - 400000,
+          updatedAt: Date.now() - 400000
+        },
+        {
+          id: 'ex-3',
+          title: 'Dune - Parte Due',
+          category: 'Film',
+          rating: 9.0,
+          shortWord: 'Epico',
+          myStatus: 'Finito',
+          workStatus: 'Finito per sempre',
+          progress: '',
+          description: 'Regia monumentale di Denis Villeneuve, sonoro da brividi e fotografia desertica mozzafiato.',
+          isExample: true,
+          createdAt: Date.now() - 300000,
+          updatedAt: Date.now() - 300000
+        },
+        {
+          id: 'ex-4',
+          title: 'Il Problema dei Tre Corpi',
+          category: 'Libri',
+          rating: 8.5,
+          shortWord: 'Geniale',
+          myStatus: 'In corso',
+          workStatus: 'Finito per sempre',
+          progress: 'Pag. 240 / 416',
+          description: 'Fantascienza hard ricca di idee fisiche e filosofiche affascinanti, ambientata tra la Rivoluzione Culturale cinese e il futuro prossimo.',
+          isExample: true,
+          createdAt: Date.now() - 200000,
+          updatedAt: Date.now() - 200000
+        },
+        {
+          id: 'ex-5',
+          title: 'Chainsaw Man',
+          category: 'Manga',
+          rating: 8.8,
+          shortWord: 'Coinvolgente',
+          myStatus: 'In pari',
+          workStatus: 'Deve ancora uscire qualcosa',
+          progress: 'Parte 2 • Cap. 185',
+          description: 'Ritmo imprevedibile, tavole cinematografiche e personaggi fuori dagli schemi.',
+          isExample: true,
+          createdAt: Date.now() - 100000,
+          updatedAt: Date.now() - 100000
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+       * 2. STATO APPLICAZIONE E CLOUD JSONBIN.IO
+       * -------------------------------------------------------------------- */
+      let entries = [];
+      let cloudConfig = {
+        apiKey: '',
+        binId: '',
+        lastSyncAt: null
+      };
+      let syncPushTimer = null;
+      let isSyncRequestInFlight = false;
+
+      let filters = {
+        category: 'ALL',
+        search: '',
+        myStatus: 'ALL',
+        workStatus: 'ALL',
+        tag: 'ALL',
+        sort: 'recent'
+      };
+      let formState = {
+        category: 'Serie TV',
+        shortWord: ''
+      };
+      let activeDetailId = null;
+      let activeAppTab = 'library';
+      let deferredInstallPrompt = null;
+
+      /* ----------------------------------------------------------------------
+       * 3. FUNZIONI DI UTILITÀ
+       * -------------------------------------------------------------------- */
+      function escapeHTML(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function generateId() {
+        return 'ml-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+      }
+
+      function sanitizeSingleWord(input) {
+        const cleaned = String(input || '')
+          .trim()
+          .replace(/^#+/, '')
+          .split(/\s+/)[0] || '';
+        return cleaned.slice(0, 24);
+      }
+
+      function formatRating(rating) {
+        if (rating === null || rating === undefined || Number.isNaN(Number(rating))) {
+          return 'N/V';
+        }
+        return Number(rating).toFixed(1);
+      }
+
+      function getRatingStyle(rating) {
+        if (rating === null || rating === undefined || Number.isNaN(Number(rating))) {
+          return {
+            badge: 'bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-300 dark:border-slate-700',
+            label: 'Senza voto'
+          };
+        }
+        const n = Number(rating);
+        if (n >= 9) {
+          return {
+            badge: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30',
+            label: 'Capolavoro'
+          };
+        }
+        if (n >= 7.5) {
+          return {
+            badge: 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border-indigo-500/30',
+            label: 'Ottimo'
+          };
+        }
+        if (n >= 6) {
+          return {
+            badge: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30',
+            label: 'Discreto'
+          };
+        }
+        return {
+          badge: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/30',
+          label: 'Basso'
+        };
+      }
+
+      function formatDate(ts) {
+        if (!ts) return '';
+        try {
+          return new Date(ts).toLocaleDateString('it-IT', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric'
+          });
+        } catch (err) {
+          return '';
+        }
+      }
+
+      function formatDateTime(ts) {
+        if (!ts) return 'Mai';
+        try {
+          return new Date(ts).toLocaleString('it-IT', {
+            day: '2-digit',
+            month: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
+          });
+        } catch (err) {
+          return 'Appena ora';
+        }
+      }
+
+      function incrementProgressText(text) {
+        const str = String(text || '');
+        const match = str.match(/(\d+)(?!.*\d)/);
+        if (!match) return null;
+        const currentNum = parseInt(match[1], 10);
+        const nextNum = currentNum + 1;
+        const padded = match[1].length > 1 && match[1].startsWith('0')
+          ? String(nextNum).padStart(match[1].length, '0')
+          : String(nextNum);
+        const idx = match.index;
+        return str.slice(0, idx) + padded + str.slice(idx + match[1].length);
+      }
+
+      function copyTextToClipboard(text, successMsg) {
+        if (!text) return;
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg || 'Copiato negli appunti!', 'success');
+        } catch (err) {
+          showToast('Impossibile copiare automaticamente. Seleziona e copia il testo.', 'error');
+        }
+        document.body.removeChild(tempInput);
+      }
+
+      /* ----------------------------------------------------------------------
+       * 4. PERSISTENZA LOCALE & SINCRONIZZAZIONE CLOUD (JSONBIN.IO API V3)
+       * -------------------------------------------------------------------- */
+      function initTheme() {
+        const savedTheme = localStorage.getItem(STORAGE_THEME_KEY);
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.classList.toggle('dark', savedTheme === 'dark');
+        } else {
+          const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.classList.toggle('dark', prefersDark);
+        }
+      }
+
+      function toggleTheme() {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem(STORAGE_THEME_KEY, isDark ? 'dark' : 'light');
+      }
+
+      function loadLocalEntries() {
+        try {
+          const raw = localStorage.getItem(STORAGE_ENTRIES_KEY);
+          if (!raw) {
+            entries = DEFAULT_EXAMPLES.map((item) => ({ ...item }));
+            localStorage.setItem(STORAGE_ENTRIES_KEY, JSON.stringify(entries));
+            return;
+          }
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            entries = parsed.map(sanitizeImportedEntry).filter(Boolean);
+          } else {
+            entries = [];
+          }
+        } catch (err) {
+          entries = DEFAULT_EXAMPLES.map((item) => ({ ...item }));
+        }
+      }
+
+      function saveEntries(skipCloudPush = false) {
+        try {
+          localStorage.setItem(STORAGE_ENTRIES_KEY, JSON.stringify(entries));
+        } catch (err) {
+          showToast('Attenzione: memoria locale piena.', 'error');
+        }
+        if (!skipCloudPush && isCloudConnected()) {
+          scheduleCloudPush();
+        }
+      }
+
+      function loadCloudConfig() {
+        try {
+          const raw = localStorage.getItem(STORAGE_CLOUD_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              cloudConfig = {
+                apiKey: String(parsed.apiKey || '').trim(),
+                binId: String(parsed.binId || '').trim(),
+                lastSyncAt: parsed.lastSyncAt || null
+              };
+            }
+          }
+        } catch (err) {
+          cloudConfig = { apiKey: '', binId: '', lastSyncAt: null };
+        }
+      }
+
+      function saveCloudConfig() {
+        try {
+          localStorage.setItem(STORAGE_CLOUD_KEY, JSON.stringify(cloudConfig));
+        } catch (err) {
+          // Ignora errore storage
+        }
+      }
+
+      function isCloudConnected() {
+        return Boolean(cloudConfig.apiKey && cloudConfig.binId);
+      }
+
+      function encodeQuickSyncCode(apiKey, binId) {
+        try {
+          const payload = JSON.stringify({ k: apiKey.trim(), b: binId.trim() });
+          const utf8Bytes = new TextEncoder().encode(payload);
+          let binary = '';
+          utf8Bytes.forEach((b) => {
+            binary += String.fromCharCode(b);
+          });
+          return 'MLSYNC:' + btoa(binary);
+        } catch (err) {
+          return '';
+        }
+      }
+
+      function decodeQuickSyncCode(rawCode) {
+        const trimmed = String(rawCode || '').trim();
+        if (!trimmed) return null;
+        try {
+          const base64Part = trimmed.startsWith('MLSYNC:') ? trimmed.slice(7).trim() : trimmed;
+          const binary = atob(base64Part);
+          const bytes = new Uint8Array(binary.length);
+          for (let i = 0; i < binary.length; i++) {
+            bytes[i] = binary.charCodeAt(i);
+          }
+          const jsonStr = new TextDecoder().decode(bytes);
+          const obj = JSON.parse(jsonStr);
+          if (obj && obj.k && obj.b) {
+            return {
+              apiKey: String(obj.k).trim(),
+              binId: String(obj.b).trim()
+            };
+          }
+        } catch (err) {
+          return null;
+        }
+        return null;
+      }
+
+      function setSyncIndicatorState(state) {
+        const btn = document.getElementById('btn-cloud-sync');
+        const dot = document.getElementById('sync-status-dot');
+        const label = document.getElementById('sync-status-label');
+        if (!btn || !dot || !label) return;
+
+        if (state === 'active') {
+          btn.className = 'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold border border-emerald-500/35 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 transition active:scale-95';
+          dot.className = 'w-2 h-2 rounded-full bg-emerald-500 shrink-0';
+          label.textContent = 'Cloud Attivo ✓';
+        } else if (state === 'syncing') {
+          btn.className = 'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold border border-indigo-500/35 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 transition active:scale-95';
+          dot.className = 'w-2 h-2 rounded-full bg-indigo-500 animate-ping shrink-0';
+          label.textContent = 'Sincronizzazione...';
+        } else if (state === 'error') {
+          btn.className = 'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold border border-rose-500/35 bg-rose-500/10 hover:bg-rose-500/20 text-rose-700 dark:text-rose-300 transition active:scale-95';
+          dot.className = 'w-2 h-2 rounded-full bg-rose-500 shrink-0';
+          label.textContent = 'Errore Sync';
+        } else {
+          btn.className = 'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold border border-slate-300/80 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-900 hover:border-indigo-500/50 text-slate-700 dark:text-slate-200 transition active:scale-95';
+          dot.className = 'w-2 h-2 rounded-full bg-slate-400 shrink-0';
+          label.textContent = 'Solo Locale';
+        }
+      }
+
+      function updateSyncModalView() {
+        const setupView = document.getElementById('sync-view-setup');
+        const connectedView = document.getElementById('sync-view-connected');
+        if (!setupView || !connectedView) return;
+
+        if (isCloudConnected()) {
+          setupView.classList.add('hidden');
+          connectedView.classList.remove('hidden');
+          document.getElementById('connected-bin-id').textContent = cloudConfig.binId;
+          document.getElementById('connected-last-sync').textContent = formatDateTime(cloudConfig.lastSyncAt);
+          document.getElementById('display-quick-sync-code').value = encodeQuickSyncCode(
+            cloudConfig.apiKey,
+            cloudConfig.binId
+          );
+        } else {
+          connectedView.classList.add('hidden');
+          setupView.classList.remove('hidden');
+        }
+      }
+
+      function switchSyncSetupTab(tabName) {
+        const tabCreate = document.getElementById('tab-sync-create');
+        const tabLink = document.getElementById('tab-sync-link');
+        const panelCreate = document.getElementById('panel-sync-create');
+        const panelLink = document.getElementById('panel-sync-link');
+
+        const activeTabCls = 'px-3 py-2 rounded-xl text-xs font-bold transition bg-white dark:bg-slate-800 text-indigo-600 dark:text-white shadow-sm';
+        const inactiveTabCls = 'px-3 py-2 rounded-xl text-xs font-bold transition text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+
+        if (tabName === 'link') {
+          tabLink.className = activeTabCls;
+          tabCreate.className = inactiveTabCls;
+          panelCreate.classList.add('hidden');
+          panelLink.classList.remove('hidden');
+        } else {
+          tabCreate.className = activeTabCls;
+          tabLink.className = inactiveTabCls;
+          panelLink.classList.add('hidden');
+          panelCreate.classList.remove('hidden');
+        }
+      }
+
+      async function createCloudBin(masterKey) {
+        const cleanKey = String(masterKey || '').trim();
+        if (!cleanKey) {
+          showToast('Inserisci la tua X-Master-Key di JSONBin.io.', 'error');
+          return;
+        }
+
+        const btn = document.getElementById('btn-create-cloud-bin');
+        if (btn) btn.disabled = true;
+        setSyncIndicatorState('syncing');
+
+        try {
+          const response = await fetch(JSONBIN_API_BASE, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-Master-Key': cleanKey,
+              'X-Bin-Name': 'MediaLog',
+              'X-Bin-Private': 'true'
+            },
+            body: JSON.stringify({
+              app: 'MediaLog',
+              version: 1,
+              updatedAt: Date.now(),
+              entries
+            })
+          });
+
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok || !data.metadata || !data.metadata.id) {
+            const errMsg = data.message || `Errore HTTP ${response.status}`;
+            throw new Error(errMsg);
+          }
+
+          cloudConfig = {
+            apiKey: cleanKey,
+            binId: data.metadata.id,
+            lastSyncAt: Date.now()
+          };
+          saveCloudConfig();
+          setSyncIndicatorState('active');
+          updateSyncModalView();
+          showToast('Archivio Cloud creato e libreria caricata!', 'success');
+        } catch (err) {
+          setSyncIndicatorState('error');
+          showToast(`Impossibile creare il Cloud: ${err.message}`, 'error');
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+      }
+
+      async function linkAndPullCloudBin({ quickCode, masterKey, binId }) {
+        let resolvedKey = String(masterKey || '').trim();
+        let resolvedBinId = String(binId || '').trim();
+
+        if (quickCode && quickCode.trim()) {
+          const decoded = decodeQuickSyncCode(quickCode);
+          if (!decoded) {
+            showToast('Codice Rapido non valido. Controlla di averlo copiato per intero.', 'error');
+            return;
+          }
+          resolvedKey = decoded.apiKey;
+          resolvedBinId = decoded.binId;
+        }
+
+        if (!resolvedKey || !resolvedBinId) {
+          showToast('Inserisci il Codice Rapido oppure sia la Master Key che il Bin ID.', 'error');
+          return;
+        }
+
+        const btn = document.getElementById('btn-link-cloud-bin');
+        if (btn) btn.disabled = true;
+        setSyncIndicatorState('syncing');
+
+        try {
+          const response = await fetch(`${JSONBIN_API_BASE}/${encodeURIComponent(resolvedBinId)}/latest`, {
+            method: 'GET',
+            headers: {
+              'X-Master-Key': resolvedKey
+            }
+          });
+
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok || !data.record) {
+            const errMsg = data.message || `Errore HTTP ${response.status}`;
+            throw new Error(errMsg);
+          }
+
+          const record = data.record;
+          const rawList = Array.isArray(record)
+            ? record
+            : Array.isArray(record.entries)
+            ? record.entries
+            : null;
+
+          if (!rawList) {
+            throw new Error('Formato archivio Cloud non riconosciuto.');
+          }
+
+          entries = rawList.map(sanitizeImportedEntry).filter(Boolean);
+          cloudConfig = {
+            apiKey: resolvedKey,
+            binId: resolvedBinId,
+            lastSyncAt: Date.now()
+          };
+          saveCloudConfig();
+          saveEntries(true);
+          setSyncIndicatorState('active');
+          updateSyncModalView();
+          refreshUI();
+          showToast(`Dispositivo collegato! Scaricate ${entries.length} opere dal Cloud.`, 'success');
+        } catch (err) {
+          setSyncIndicatorState('error');
+          showToast(`Errore collegamento Cloud: ${err.message}`, 'error');
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+      }
+
+      function scheduleCloudPush() {
+        if (!isCloudConnected()) return;
+        if (syncPushTimer) {
+          clearTimeout(syncPushTimer);
+        }
+        setSyncIndicatorState('syncing');
+        syncPushTimer = setTimeout(() => {
+          syncPushTimer = null;
+          pushToCloud(false);
+        }, 800);
+      }
+
+      async function pushToCloud(manualFeedback = false) {
+        if (!isCloudConnected()) return;
+        if (syncPushTimer) {
+          clearTimeout(syncPushTimer);
+          syncPushTimer = null;
+        }
+
+        isSyncRequestInFlight = true;
+        setSyncIndicatorState('syncing');
+
+        try {
+          const response = await fetch(`${JSONBIN_API_BASE}/${encodeURIComponent(cloudConfig.binId)}`, {
+            method: 'PUT',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-Master-Key': cloudConfig.apiKey
+            },
+            body: JSON.stringify({
+              app: 'MediaLog',
+              version: 1,
+              updatedAt: Date.now(),
+              entries
+            })
+          });
+
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok) {
+            throw new Error(data.message || `HTTP ${response.status}`);
+          }
+
+          cloudConfig.lastSyncAt = Date.now();
+          saveCloudConfig();
+          setSyncIndicatorState('active');
+          updateSyncModalView();
+
+          if (manualFeedback) {
+            showToast('Libreria inviata e salvata sul Cloud!', 'success');
+          }
+        } catch (err) {
+          setSyncIndicatorState('error');
+          if (manualFeedback) {
+            showToast(`Errore invio al Cloud: ${err.message}`, 'error');
+          }
+        } finally {
+          isSyncRequestInFlight = false;
+        }
+      }
+
+      async function pullFromCloud(manualFeedback = false) {
+        if (!isCloudConnected()) return;
+        if (syncPushTimer || isSyncRequestInFlight) return;
+
+        isSyncRequestInFlight = true;
+        setSyncIndicatorState('syncing');
+
+        try {
+          const response = await fetch(`${JSONBIN_API_BASE}/${encodeURIComponent(cloudConfig.binId)}/latest`, {
+            method: 'GET',
+            headers: {
+              'X-Master-Key': cloudConfig.apiKey
+            }
+          });
+
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok || !data.record) {
+            throw new Error(data.message || `HTTP ${response.status}`);
+          }
+
+          const record = data.record;
+          const rawList = Array.isArray(record)
+            ? record
+            : Array.isArray(record.entries)
+            ? record.entries
+            : null;
+
+          if (rawList) {
+            const cloudEntries = rawList.map(sanitizeImportedEntry).filter(Boolean);
+            const currentSerialized = JSON.stringify(entries);
+            const cloudSerialized = JSON.stringify(cloudEntries);
+
+            if (currentSerialized !== cloudSerialized) {
+              entries = cloudEntries;
+              saveEntries(true);
+              refreshUI();
+              if (activeDetailId && !document.getElementById('modal-detail').classList.contains('hidden')) {
+                if (entries.some((e) => e.id === activeDetailId)) {
+                  openDetailModal(activeDetailId);
+                } else {
+                  closeModal('modal-detail');
+                }
+              }
+              if (manualFeedback) {
+                showToast('Libreria aggiornata con le ultime modifiche dal Cloud!', 'success');
+              }
+            } else if (manualFeedback) {
+              showToast('La libreria è già aggiornata all’ultima versione.', 'info');
+            }
+          }
+
+          cloudConfig.lastSyncAt = Date.now();
+          saveCloudConfig();
+          setSyncIndicatorState('active');
+          updateSyncModalView();
+        } catch (err) {
+          setSyncIndicatorState('error');
+          if (manualFeedback) {
+            showToast(`Errore sincronizzazione: ${err.message}`, 'error');
+          }
+        } finally {
+          isSyncRequestInFlight = false;
+        }
+      }
+
+      function confirmDisconnectCloud() {
+        showConfirmDialog({
+          title: 'Disconnetti Sync Cloud',
+          message: 'Vuoi scollegare questo dispositivo dal Cloud JSONBin.io? Le opere già salvate sul dispositivo resteranno disponibili in locale.',
+          buttons: [
+            {
+              label: 'Annulla',
+              className: 'w-full sm:w-auto px-4 py-2 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition'
+            },
+            {
+              label: 'Disconnetti',
+              className: 'w-full sm:w-auto px-4 py-2 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-500 transition',
+              onClick: () => {
+                if (syncPushTimer) {
+                  clearTimeout(syncPushTimer);
+                  syncPushTimer = null;
+                }
+                cloudConfig = { apiKey: '', binId: '', lastSyncAt: null };
+                localStorage.removeItem(STORAGE_CLOUD_KEY);
+                setSyncIndicatorState('offline');
+                updateSyncModalView();
+                showToast('Sync Cloud disconnesso. Modalità Solo Locale attiva.', 'info');
+              }
+            }
+          ]
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+       * 5. STATISTICHE E FILTRI
+       * -------------------------------------------------------------------- */
+      function updateStats() {
+        const total = entries.length;
+        const ratedEntries = entries.filter(
+          (e) => e.rating !== null && e.rating !== undefined && !Number.isNaN(Number(e.rating))
+        );
+        const avg =
+          ratedEntries.length > 0
+            ? (ratedEntries.reduce((acc, e) => acc + Number(e.rating), 0) / ratedEntries.length).toFixed(1)
+            : '—';
+
+        const countByStatus = (status) => entries.filter((e) => e.myStatus === status).length;
+
+        document.getElementById('stat-total').textContent = total;
+        document.getElementById('stat-avg').textContent = avg;
+        document.getElementById('stat-tostart').textContent = countByStatus('Da iniziare');
+        document.getElementById('stat-watching').textContent = countByStatus('In corso');
+        document.getElementById('stat-caughtup').textContent = countByStatus('In pari');
+        document.getElementById('stat-completed').textContent = countByStatus('Finito');
+        document.getElementById('stat-dropped').textContent = countByStatus('Droppato');
+
+        document.querySelectorAll('.stat-card').forEach((card) => {
+          const target = card.getAttribute('data-stat-filter');
+          const isActive = filters.myStatus === target;
+          card.classList.toggle('ring-2', isActive);
+          card.classList.toggle('ring-indigo-500', isActive);
+          card.classList.toggle('bg-indigo-500/[0.04]', isActive);
+        });
+      }
+
+      function updateExamplesBanner() {
+        const examplesCount = entries.filter((e) => e.isExample).length;
+        const banner = document.getElementById('examples-banner');
+        const countEl = document.getElementById('examples-count');
+
+        if (examplesCount > 0) {
+          countEl.textContent = examplesCount;
+          banner.classList.remove('hidden');
+          banner.classList.add('flex');
+        } else {
+          banner.classList.add('hidden');
+          banner.classList.remove('flex');
+        }
+      }
+
+      function renderCategoryPills() {
+        const container = document.getElementById('category-pills');
+        const allCategories = ['ALL', ...CATEGORIES];
+
+        container.innerHTML = allCategories
+          .map((cat) => {
+            const isAll = cat === 'ALL';
+            const label = isAll ? 'Tutte le categorie' : cat;
+            const count = isAll ? entries.length : entries.filter((e) => e.category === cat).length;
+            const isActive = filters.category === cat;
+            const iconHtml = !isAll && CATEGORY_META[cat] ? CATEGORY_META[cat].icon : '';
+
+            return `
+              <button
+                type="button"
+                data-cat-pill="${escapeHTML(cat)}"
+                class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition active:scale-95 ${
+                  isActive
+                    ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm shadow-indigo-600/25'
+                    : 'bg-slate-100/80 dark:bg-slate-950 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-indigo-400'
+                }"
+              >
+                ${iconHtml}
+                <span>${escapeHTML(label)}</span>
+                <span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold ${
+                  isActive
+                    ? 'bg-white/20 text-white'
+                    : 'bg-slate-200/80 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
+                }">${count}</span>
+              </button>
+            `;
+          })
+          .join('');
+      }
+
+      function updateTagFilterDropdown() {
+        const select = document.getElementById('filter-tag');
+        const current = filters.tag;
+        const usedWords = new Set();
+
+        entries.forEach((e) => {
+          if (e.shortWord) usedWords.add(e.shortWord);
+        });
+        PREDEFINED_WORDS.forEach((w) => usedWords.add(w));
+
+        const sortedWords = Array.from(usedWords).sort((a, b) => a.localeCompare(b, 'it'));
+
+        select.innerHTML =
+          '<option value="ALL">Parola: Tutte</option>' +
+          sortedWords
+            .map((word) => `<option value="${escapeHTML(word)}">${escapeHTML(word)}</option>`)
+            .join('');
+
+        if (current !== 'ALL' && !usedWords.has(current)) {
+          filters.tag = 'ALL';
+        }
+        select.value = filters.tag;
+      }
+
+      function getFilteredAndSortedEntries() {
+        const q = filters.search.trim().toLowerCase();
+
+        const filtered = entries.filter((item) => {
+          if (filters.category !== 'ALL' && item.category !== filters.category) return false;
+          if (filters.myStatus !== 'ALL' && item.myStatus !== filters.myStatus) return false;
+          if (filters.workStatus !== 'ALL') {
+            if (item.category === 'Film') return false;
+            if (item.workStatus !== filters.workStatus) return false;
+          }
+          if (filters.tag !== 'ALL' && item.shortWord !== filters.tag) return false;
+
+          if (q) {
+            const haystack = [
+              item.title,
+              item.category,
+              item.shortWord,
+              item.myStatus,
+              item.progress,
+              item.description
+            ]
+              .filter(Boolean)
+              .join(' ')
+              .toLowerCase();
+
+            if (!haystack.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const sorted = [...filtered];
+        switch (filters.sort) {
+          case 'rating_desc':
+            sorted.sort((a, b) => {
+              const ra = a.rating === null || a.rating === undefined ? -1 : Number(a.rating);
+              const rb = b.rating === null || b.rating === undefined ? -1 : Number(b.rating);
+              if (rb !== ra) return rb - ra;
+              return (b.updatedAt || 0) - (a.updatedAt || 0);
+            });
+            break;
+          case 'rating_asc':
+            sorted.sort((a, b) => {
+              const ra = a.rating === null || a.rating === undefined ? 999 : Number(a.rating);
+              const rb = b.rating === null || b.rating === undefined ? 999 : Number(b.rating);
+              if (ra !== rb) return ra - rb;
+              return (b.updatedAt || 0) - (a.updatedAt || 0);
+            });
+            break;
+          case 'title_asc':
+            sorted.sort((a, b) => a.title.localeCompare(b.title, 'it', { sensitivity: 'base' }));
+            break;
+          case 'recent':
+          default:
+            sorted.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+            break;
+        }
+
+        return sorted;
+      }
+
+      /* ----------------------------------------------------------------------
+       * 6. RENDERING DELLE SCHEDE E VISTA STATISTICHE
+       * -------------------------------------------------------------------- */
+      function renderCards() {
+        const grid = document.getElementById('cards-grid');
+        const emptyState = document.getElementById('empty-state');
+        const counter = document.getElementById('results-counter');
+        const resetBtn = document.getElementById('btn-reset-filters');
+        const emptyResetBtn = document.getElementById('btn-empty-reset');
+
+        const list = getFilteredAndSortedEntries();
+        const hasActiveFilters =
+          filters.category !== 'ALL' ||
+          filters.search.trim() !== '' ||
+          filters.myStatus !== 'ALL' ||
+          filters.workStatus !== 'ALL' ||
+          filters.tag !== 'ALL';
+
+        resetBtn.classList.toggle('hidden', !hasActiveFilters);
+        resetBtn.classList.toggle('inline-flex', hasActiveFilters);
+
+        counter.textContent =
+          list.length === 1
+            ? 'Visualizzazione di 1 opera'
+            : `Visualizzazione di ${list.length} opere su ${entries.length}`;
+
+        if (list.length === 0) {
+          grid.innerHTML = '';
+          emptyState.classList.remove('hidden');
+          emptyState.classList.add('flex');
+
+          if (entries.length === 0) {
+            document.getElementById('empty-title').textContent = 'La tua libreria è ancora vuota';
+            document.getElementById('empty-subtitle').textContent =
+              'Inizia aggiungendo la prima Serie TV, Film, Anime, Libro o Manga che stai guardando, leggendo o che hai completato.';
+            emptyResetBtn.classList.add('hidden');
+          } else {
+            document.getElementById('empty-title').textContent = 'Nessuna opera corrisponde ai filtri';
+            document.getElementById('empty-subtitle').textContent =
+              'Prova a modificare i criteri di ricerca oppure azzera i filtri attivi per visualizzare tutta la libreria.';
+            emptyResetBtn.classList.remove('hidden');
+          }
+          return;
+        }
+
+        emptyState.classList.add('hidden');
+        emptyState.classList.remove('flex');
+
+        grid.innerHTML = list
+          .map((item) => {
+            const catMeta = CATEGORY_META[item.category] || CATEGORY_META['Serie TV'];
+            const myStatusMeta = MY_STATUS_META[item.myStatus] || MY_STATUS_META['In corso'];
+            const workStatusMeta = WORK_STATUS_META[item.workStatus] || WORK_STATUS_META['Finito per sempre'];
+            const ratingStyle = getRatingStyle(item.rating);
+            const isFilm = item.category === 'Film';
+
+            const canQuickInc =
+              item.progress &&
+              (item.myStatus === 'In corso' || item.myStatus === 'In pari') &&
+              /\d+/.test(item.progress);
+
+            const progressHtml = item.progress
+              ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">
+                  <svg class="w-3 h-3 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                  <span class="truncate max-w-[130px]">${escapeHTML(item.progress)}</span>
+                  ${
+                    canQuickInc
+                      ? `<button
+                          type="button"
+                          data-action="inc-progress"
+                          data-id="${escapeHTML(item.id)}"
+                          title="Avanza di +1"
+                          class="ml-0.5 px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-indigo-600 hover:bg-indigo-500 text-white transition active:scale-90"
+                        >+1</button>`
+                      : ''
+                  }
+                </span>`
+              : '';
+
+            const workStatusHtml = !isFilm
+              ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-medium border ${workStatusMeta.badgeClass}">
+                  ${workStatusMeta.icon}
+                  <span>${escapeHTML(workStatusMeta.shortLabel)}</span>
+                </span>`
+              : '';
+
+            const shortWordHtml = item.shortWord
+              ? `<span class="inline-flex items-center gap-0.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20">
+                  <span class="text-indigo-500">#</span>${escapeHTML(item.shortWord)}
+                </span>`
+              : '';
+
+            const exampleBadgeHtml = item.isExample
+              ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-slate-200/70 dark:bg-slate-800 text-slate-500 dark:text-slate-400">Esempio</span>`
+              : '';
+
+            return `
+              <article
+                data-card-id="${escapeHTML(item.id)}"
+                class="group relative flex flex-col justify-between rounded-3xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 hover:border-indigo-500/60 dark:hover:border-indigo-500/50 shadow-sm hover:shadow-xl hover:shadow-indigo-500/5 transition-all duration-200 overflow-hidden cursor-pointer"
+              >
+                <div>
+                  <div class="h-1.5 w-full bg-gradient-to-r ${catMeta.barClass}"></div>
+
+                  <div class="p-5 space-y-3.5">
+                    <div class="flex items-start justify-between gap-2.5">
+                      <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-bold border ${catMeta.badgeClass}">
+                          ${catMeta.icon}
+                          <span>${escapeHTML(item.category)}</span>
+                        </span>
+                        ${workStatusHtml}
+                        ${exampleBadgeHtml}
+                      </div>
+
+                      <div class="shrink-0 px-2.5 py-1 rounded-xl text-sm font-black border ${ratingStyle.badge}">
+                        ${formatRating(item.rating)}
+                      </div>
+                    </div>
+
+                    <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition line-clamp-2">
+                      ${escapeHTML(item.title)}
+                    </h3>
+
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border ${myStatusMeta.badgeClass}">
+                        <span class="w-1.5 h-1.5 rounded-full ${myStatusMeta.dotClass}"></span>
+                        <span>${escapeHTML(item.myStatus)}</span>
+                      </span>
+                      ${shortWordHtml}
+                      ${progressHtml}
+                    </div>
+
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-3">
+                      ${
+                        item.description
+                          ? escapeHTML(item.description)
+                          : '<span class="italic text-slate-400 dark:text-slate-500">Nessuna descrizione aggiunta. Tocca per aprire i dettagli.</span>'
+                      }
+                    </p>
+                  </div>
+                </div>
+
+                <div class="px-5 py-3 bg-slate-50/70 dark:bg-slate-950/50 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
+                  <span class="text-[11px] text-slate-400">
+                    ${item.updatedAt ? `Agg. ${formatDate(item.updatedAt)}` : ''}
+                  </span>
+                  <div class="flex items-center gap-1">
+                    <button
+                      type="button"
+                      data-action="edit"
+                      data-id="${escapeHTML(item.id)}"
+                      title="Modifica opera"
+                      aria-label="Modifica ${escapeHTML(item.title)}"
+                      class="p-2 rounded-xl text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 hover:bg-indigo-500/10 transition"
+                    >
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      data-action="delete"
+                      data-id="${escapeHTML(item.id)}"
+                      title="Elimina opera"
+                      aria-label="Elimina ${escapeHTML(item.title)}"
+                      class="p-2 rounded-xl text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 hover:bg-rose-500/10 transition"
+                    >
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+      }
+
+      function setAppTab(tabName) {
+        activeAppTab = tabName;
+        const libraryView = document.getElementById('view-library');
+        const statsView = document.getElementById('view-stats');
+
+        if (tabName === 'stats') {
+          libraryView.classList.add('hidden');
+          statsView.classList.remove('hidden');
+          renderStatsView();
+        } else {
+          statsView.classList.add('hidden');
+          libraryView.classList.remove('hidden');
+
+          if (tabName === 'library') {
+            filters.myStatus = 'ALL';
+          } else if (tabName === 'active') {
+            filters.myStatus = 'In corso';
+          } else if (tabName === 'watchlist') {
+            filters.myStatus = 'Da iniziare';
+          }
+          document.getElementById('filter-my-status').value = filters.myStatus;
+          refreshUI();
+        }
+
+        updateAppTabIndicators();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function updateAppTabIndicators() {
+        let resolvedTab = activeAppTab;
+        if (activeAppTab !== 'stats') {
+          if (filters.myStatus === 'In corso') resolvedTab = 'active';
+          else if (filters.myStatus === 'Da iniziare') resolvedTab = 'watchlist';
+          else resolvedTab = 'library';
+        }
+
+        document.querySelectorAll('.app-tab-btn').forEach((btn) => {
+          const isCurrent = btn.getAttribute('data-app-tab') === resolvedTab;
+          btn.className = `app-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${
+            isCurrent
+              ? 'bg-white dark:bg-slate-800 text-indigo-600 dark:text-white shadow-sm'
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+          }`;
+        });
+
+        document.querySelectorAll('.dock-tab-btn').forEach((btn) => {
+          const isCurrent = btn.getAttribute('data-app-tab') === resolvedTab;
+          btn.classList.toggle('text-indigo-600', isCurrent);
+          btn.classList.toggle('dark:text-indigo-400', isCurrent);
+          btn.classList.toggle('text-slate-500', !isCurrent);
+          btn.classList.toggle('dark:text-slate-400', !isCurrent);
+        });
+      }
+
+      function renderStatsView() {
+        const total = entries.length;
+        const completed = entries.filter((e) => e.myStatus === 'Finito').length;
+        const active = entries.filter((e) => e.myStatus === 'In corso' || e.myStatus === 'In pari').length;
+        const rated = entries.filter((e) => e.rating !== null && e.rating !== undefined && !Number.isNaN(Number(e.rating)));
+        const avg = rated.length > 0 ? (rated.reduce((sum, e) => sum + Number(e.rating), 0) / rated.length).toFixed(1) : '—';
+        const completionPct = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+        document.getElementById('stats-kpi-grid').innerHTML = `
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800">
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Opere Totali</span>
+            <p class="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">${total}</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800">
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Media Voti</span>
+            <p class="mt-1 text-2xl sm:text-3xl font-extrabold text-amber-500">${avg} <span class="text-xs font-semibold text-slate-400">/ 10</span></p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800">
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">In Corso / In Pari</span>
+            <p class="mt-1 text-2xl sm:text-3xl font-extrabold text-blue-500">${active}</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800">
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Completate</span>
+            <p class="mt-1 text-2xl sm:text-3xl font-extrabold text-emerald-500">${completed} <span class="text-xs font-semibold text-slate-400">(${completionPct}%)</span></p>
+          </div>
+        `;
+
+        document.getElementById('stats-categories-list').innerHTML = CATEGORIES.map((cat) => {
+          const items = entries.filter((e) => e.category === cat);
+          const pct = total > 0 ? Math.round((items.length / total) * 100) : 0;
+          const catRated = items.filter((e) => e.rating !== null && e.rating !== undefined && !Number.isNaN(Number(e.rating)));
+          const catAvg = catRated.length > 0 ? (catRated.reduce((s, e) => s + Number(e.rating), 0) / catRated.length).toFixed(1) : '—';
+          const meta = CATEGORY_META[cat];
+
+          return `
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-xs font-semibold">
+                <span class="inline-flex items-center gap-1.5 text-slate-800 dark:text-slate-200">
+                  ${meta.icon}
+                  <span>${escapeHTML(cat)}</span>
+                </span>
+                <span class="text-slate-500 dark:text-slate-400">${items.length} (${pct}%) • Media: <strong class="text-slate-900 dark:text-white">${catAvg}</strong></span>
+              </div>
+              <div class="h-2.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r ${meta.barClass} transition-all duration-300" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const statusOrder = ['Da iniziare', 'In corso', 'In pari', 'Finito', 'Droppato'];
+        document.getElementById('stats-statuses-list').innerHTML = statusOrder.map((st) => {
+          const count = entries.filter((e) => e.myStatus === st).length;
+          const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+          const meta = MY_STATUS_META[st];
+
+          return `
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-xs font-semibold">
+                <span class="inline-flex items-center gap-2 text-slate-800 dark:text-slate-200">
+                  <span class="w-2 h-2 rounded-full ${meta.dotClass}"></span>
+                  <span>${escapeHTML(st)}</span>
+                </span>
+                <span class="text-slate-500 dark:text-slate-400">${count} (${pct}%)</span>
+              </div>
+              <div class="h-2.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                <div class="h-full rounded-full ${meta.dotClass} transition-all duration-300" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const top5 = [...rated].sort((a, b) => Number(b.rating) - Number(a.rating)).slice(0, 5);
+        const topContainer = document.getElementById('stats-top-rated');
+        if (top5.length === 0) {
+          topContainer.innerHTML = '<p class="text-xs italic text-slate-400">Nessuna opera con voto inserita finora.</p>';
+        } else {
+          topContainer.innerHTML = top5.map((item, idx) => {
+            const style = getRatingStyle(item.rating);
+            return `
+              <button
+                type="button"
+                data-top-id="${escapeHTML(item.id)}"
+                class="w-full flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-950/80 hover:border-indigo-500/50 border border-slate-200/80 dark:border-slate-800 text-left transition"
+              >
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-6 h-6 rounded-lg bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 text-xs font-extrabold flex items-center justify-center shrink-0">
+                    ${idx + 1}
+                  </span>
+                  <div class="truncate">
+                    <p class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHTML(item.title)}</p>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHTML(item.category)} • ${escapeHTML(item.myStatus)}</p>
+                  </div>
+                </div>
+                <span class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-black border ${style.badge}">
+                  ${formatRating(item.rating)}
+                </span>
+              </button>
+            `;
+          }).join('');
+
+          topContainer.querySelectorAll('[data-top-id]').forEach((btn) => {
+            btn.addEventListener('click', () => openDetailModal(btn.getAttribute('data-top-id')));
+          });
+        }
+      }
+
+      function refreshUI() {
+        updateStats();
+        updateExamplesBanner();
+        renderCategoryPills();
+        updateTagFilterDropdown();
+        renderCards();
+        updateAppTabIndicators();
+        if (activeAppTab === 'stats') {
+          renderStatsView();
+        }
+      }
+
+      function updateCategoryDependentFields() {
+        const isFilm = formState.category === 'Film';
+        const workStatusWrapper = document.getElementById('work-status-wrapper');
+        const myStatusWrapper = document.getElementById('my-status-wrapper');
+        const progressInput = document.getElementById('field-progress');
+
+        if (workStatusWrapper && myStatusWrapper) {
+          workStatusWrapper.classList.toggle('hidden', isFilm);
+          myStatusWrapper.classList.toggle('sm:col-span-2', isFilm);
+        }
+
+        if (progressInput) {
+          progressInput.placeholder =
+            CATEGORY_PROGRESS_PLACEHOLDERS[formState.category] || 'es. S2 E05 o Ep. 12/24';
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+       * 7. GESTIONE MODALI E FORM DI INSERIMENTO / MODIFICA
+       * -------------------------------------------------------------------- */
+      function openModal(modalId) {
+        const modal = document.getElementById(modalId);
+        if (!modal) return;
+        modal.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+      }
+
+      function closeModal(modalId) {
+        const modal = document.getElementById(modalId);
+        if (!modal) return;
+        modal.classList.add('hidden');
+        if (
+          document.getElementById('modal-form').classList.contains('hidden') &&
+          document.getElementById('modal-detail').classList.contains('hidden') &&
+          document.getElementById('modal-confirm').classList.contains('hidden') &&
+          document.getElementById('modal-install').classList.contains('hidden') &&
+          document.getElementById('modal-sync').classList.contains('hidden')
+        ) {
+          document.body.classList.remove('overflow-hidden');
+        }
+      }
+
+      function renderFormCategorySelector() {
+        const container = document.getElementById('field-category-group');
+        container.innerHTML = CATEGORIES.map((cat) => {
+          const isSelected = formState.category === cat;
+          const meta = CATEGORY_META[cat];
+          return `
+            <button
+              type="button"
+              data-form-category="${escapeHTML(cat)}"
+              class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-bold border transition ${
+                isSelected
+                  ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm shadow-indigo-600/25'
+                  : 'bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-indigo-400'
+              }"
+            >
+              ${meta.icon}
+              <span>${escapeHTML(cat)}</span>
+            </button>
+          `;
+        }).join('');
+        updateCategoryDependentFields();
+      }
+
+      function renderFormWordSelector() {
+        const grid = document.getElementById('predefined-words-grid');
+        const badgeWrap = document.getElementById('selected-word-badge-wrap');
+
+        if (formState.shortWord) {
+          badgeWrap.innerHTML = `
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white">
+              <span>#${escapeHTML(formState.shortWord)}</span>
+              <button type="button" id="btn-clear-word" aria-label="Rimuovi parola" class="hover:text-rose-200 font-black">&times;</button>
+            </span>
+          `;
+          const clearBtn = document.getElementById('btn-clear-word');
+          if (clearBtn) {
+            clearBtn.addEventListener('click', () => {
+              formState.shortWord = '';
+              document.getElementById('field-custom-word').value = '';
+              renderFormWordSelector();
+            });
+          }
+        } else {
+          badgeWrap.innerHTML = '<span class="text-[11px] italic text-slate-400">Nessuna selezionata</span>';
+        }
+
+        grid.innerHTML = PREDEFINED_WORDS.map((word) => {
+          const isSelected = formState.shortWord.toLowerCase() === word.toLowerCase();
+          return `
+            <button
+              type="button"
+              data-word-pill="${escapeHTML(word)}"
+              class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition ${
+                isSelected
+                  ? 'bg-indigo-600 text-white border-indigo-600'
+                  : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-indigo-400'
+              }"
+            >
+              ${escapeHTML(word)}
+            </button>
+          `;
+        }).join('');
+      }
+
+      function syncRatingUI(value, isUnrated) {
+        const slider = document.getElementById('field-rating-slider');
+        const numberInput = document.getElementById('field-rating-number');
+        const previewBadge = document.getElementById('rating-preview-badge');
+        const controls = document.getElementById('rating-controls');
+        const quickButtons = document.getElementById('quick-rating-buttons');
+
+        if (isUnrated) {
+          controls.classList.add('opacity-45', 'pointer-events-none');
+          if (quickButtons) quickButtons.classList.add('opacity-45', 'pointer-events-none');
+          previewBadge.className = 'shrink-0 px-3 py-1.5 rounded-xl text-xs font-extrabold border bg-slate-200 dark:bg-slate-800 text-slate-500 border-slate-300 dark:border-slate-700';
+          previewBadge.textContent = 'N/V';
+          return;
+        }
+
+        controls.classList.remove('opacity-45', 'pointer-events-none');
+        if (quickButtons) quickButtons.classList.remove('opacity-45', 'pointer-events-none');
+        const clamped = Math.min(10, Math.max(0, Math.round(Number(value) * 2) / 2));
+        slider.value = clamped;
+        numberInput.value = clamped.toFixed(1);
+
+        const style = getRatingStyle(clamped);
+        previewBadge.className = `shrink-0 px-3 py-1.5 rounded-xl text-xs font-extrabold border ${style.badge}`;
+        previewBadge.textContent = `${clamped.toFixed(1)} • ${style.label}`;
+      }
+
+      function openAddModal() {
+        document.getElementById('modal-form-title').textContent = 'Aggiungi Nuova Opera';
+        document.getElementById('field-id').value = '';
+        document.getElementById('field-title').value = '';
+        document.getElementById('error-title').classList.add('hidden');
+
+        formState.category = filters.category !== 'ALL' ? filters.category : 'Serie TV';
+        formState.shortWord = '';
+        document.getElementById('field-custom-word').value = '';
+
+        document.getElementById('field-unrated').checked = false;
+        syncRatingUI(8, false);
+
+        document.getElementById('field-my-status').value =
+          filters.myStatus !== 'ALL' ? filters.myStatus : 'In corso';
+        document.getElementById('field-work-status').value = 'Finito per sempre';
+        document.getElementById('field-progress').value = '';
+        document.getElementById('field-description').value = '';
+
+        renderFormCategorySelector();
+        renderFormWordSelector();
+        openModal('modal-form');
+
+        setTimeout(() => {
+          document.getElementById('field-title').focus();
+        }, 60);
+      }
+
+      function openEditModal(id) {
+        const item = entries.find((e) => e.id === id);
+        if (!item) return;
+
+        document.getElementById('modal-form-title').textContent = 'Modifica Opera';
+        document.getElementById('field-id').value = item.id;
+        document.getElementById('field-title').value = item.title;
+        document.getElementById('error-title').classList.add('hidden');
+
+        formState.category = item.category || 'Serie TV';
+        formState.shortWord = item.shortWord || '';
+        document.getElementById('field-custom-word').value = '';
+
+        const isUnrated = item.rating === null || item.rating === undefined || Number.isNaN(Number(item.rating));
+        document.getElementById('field-unrated').checked = isUnrated;
+        syncRatingUI(isUnrated ? 8 : Number(item.rating), isUnrated);
+
+        document.getElementById('field-my-status').value = item.myStatus || 'In corso';
+        document.getElementById('field-work-status').value = item.workStatus || 'Finito per sempre';
+        document.getElementById('field-progress').value = item.progress || '';
+        document.getElementById('field-description').value = item.description || '';
+
+        renderFormCategorySelector();
+        renderFormWordSelector();
+        openModal('modal-form');
+      }
+
+      function handleFormSubmit(e) {
+        e.preventDefault();
+
+        const titleInput = document.getElementById('field-title');
+        const title = titleInput.value.trim();
+        if (!title) {
+          document.getElementById('error-title').classList.remove('hidden');
+          titleInput.focus();
+          return;
+        }
+        document.getElementById('error-title').classList.add('hidden');
+
+        const isUnrated = document.getElementById('field-unrated').checked;
+        let rating = null;
+        if (!isUnrated) {
+          const rawRating = Number(document.getElementById('field-rating-number').value);
+          rating = Number.isNaN(rawRating)
+            ? 8
+            : Math.min(10, Math.max(0, Math.round(rawRating * 2) / 2));
+        }
+
+        const pendingCustomWord = sanitizeSingleWord(document.getElementById('field-custom-word').value);
+        const finalShortWord = pendingCustomWord || formState.shortWord || '';
+        const isFilm = formState.category === 'Film';
+
+        const payload = {
+          title,
+          category: formState.category,
+          rating,
+          shortWord: finalShortWord,
+          myStatus: document.getElementById('field-my-status').value,
+          workStatus: isFilm ? 'Finito per sempre' : document.getElementById('field-work-status').value,
+          progress: document.getElementById('field-progress').value.trim(),
+          description: document.getElementById('field-description').value.trim(),
+          isExample: false,
+          updatedAt: Date.now()
+        };
+
+        const existingId = document.getElementById('field-id').value;
+        if (existingId) {
+          const index = entries.findIndex((item) => item.id === existingId);
+          if (index !== -1) {
+            entries[index] = {
+              ...entries[index],
+              ...payload
+            };
+            showToast(`"${title}" aggiornato con successo!`, 'success');
+          }
+        } else {
+          entries.unshift({
+            id: generateId(),
+            ...payload,
+            createdAt: Date.now()
+          });
+          showToast(`"${title}" aggiunto alla libreria!`, 'success');
+        }
+
+        saveEntries();
+        closeModal('modal-form');
+        refreshUI();
+      }
+
+      /* ----------------------------------------------------------------------
+       * 8. MODALE DETTAGLIO OPERA E CONFERME
+       * -------------------------------------------------------------------- */
+      function openDetailModal(id) {
+        const item = entries.find((e) => e.id === id);
+        if (!item) return;
+
+        activeDetailId = id;
+        const catMeta = CATEGORY_META[item.category] || CATEGORY_META['Serie TV'];
+        const myStatusMeta = MY_STATUS_META[item.myStatus] || MY_STATUS_META['In corso'];
+        const workStatusMeta = WORK_STATUS_META[item.workStatus] || WORK_STATUS_META['Finito per sempre'];
+        const ratingStyle = getRatingStyle(item.rating);
+        const isFilm = item.category === 'Film';
+
+        document.getElementById('detail-accent-bar').className = `h-2 w-full bg-gradient-to-r ${catMeta.barClass}`;
+        document.getElementById('detail-title').textContent = item.title;
+
+        const ratingEl = document.getElementById('detail-rating');
+        ratingEl.className = `px-3.5 py-2 rounded-2xl text-base sm:text-lg font-black border ${ratingStyle.badge}`;
+        ratingEl.textContent = formatRating(item.rating);
+
+        const detailWorkStatusHtml = !isFilm
+          ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium border ${workStatusMeta.badgeClass}">
+              ${workStatusMeta.icon}
+              <span>${escapeHTML(item.workStatus)}</span>
+            </span>`
+          : '';
+
+        document.getElementById('detail-badges-top').innerHTML = `
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold border ${catMeta.badgeClass}">
+            ${catMeta.icon}
+            <span>${escapeHTML(item.category)}</span>
+          </span>
+          ${detailWorkStatusHtml}
+        `;
+
+        const wordBadge = item.shortWord
+          ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20">
+              <span class="text-indigo-500">#</span>${escapeHTML(item.shortWord)}
+            </span>`
+          : '';
+
+        const progressBadge = item.progress
+          ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800">
+              <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+              <span>${escapeHTML(item.progress)}</span>
+            </span>`
+          : '';
+
+        document.getElementById('detail-meta-row').innerHTML = `
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border ${myStatusMeta.badgeClass}">
+            <span class="w-2 h-2 rounded-full ${myStatusMeta.dotClass}"></span>
+            <span>${escapeHTML(item.myStatus)}</span>
+          </span>
+          ${wordBadge}
+          ${progressBadge}
+        `;
+
+        const quickStatuses = ['Da iniziare', 'In corso', 'In pari', 'Finito', 'Droppato'];
+        const quickStatusContainer = document.getElementById('detail-quick-status');
+        quickStatusContainer.innerHTML = quickStatuses
+          .map((statusOption) => {
+            const isCurrent = item.myStatus === statusOption;
+            const meta = MY_STATUS_META[statusOption];
+            return `
+              <button
+                type="button"
+                data-quick-status="${escapeHTML(statusOption)}"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition active:scale-95 ${
+                  isCurrent
+                    ? `${meta.badgeClass} ring-2 ring-indigo-500/40 shadow-sm`
+                    : 'bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-indigo-400'
+                }"
+              >
+                <span class="w-1.5 h-1.5 rounded-full ${meta.dotClass}"></span>
+                <span>${escapeHTML(statusOption)}</span>
+              </button>
+            `;
+          })
+          .join('');
+
+        quickStatusContainer.querySelectorAll('[data-quick-status]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const nextStatus = btn.getAttribute('data-quick-status');
+            if (!nextStatus || item.myStatus === nextStatus) return;
+            item.myStatus = nextStatus;
+            item.updatedAt = Date.now();
+            saveEntries();
+            refreshUI();
+            openDetailModal(item.id);
+            showToast(`Stato aggiornato in "${nextStatus}".`, 'success');
+          });
+        });
+
+        const descEl = document.getElementById('detail-description');
+        if (item.description) {
+          descEl.textContent = item.description;
+          descEl.classList.remove('italic', 'text-slate-400');
+        } else {
+          descEl.textContent = 'Nessuna descrizione o nota personale inserita per questa opera.';
+          descEl.classList.add('italic', 'text-slate-400');
+        }
+
+        const createdTxt = item.createdAt ? `Aggiunto il ${formatDate(item.createdAt)}` : '';
+        const updatedTxt = item.updatedAt ? `Ultimo agg. ${formatDate(item.updatedAt)}` : '';
+        document.getElementById('detail-dates').textContent = [createdTxt, updatedTxt].filter(Boolean).join(' • ');
+
+        openModal('modal-detail');
+      }
+
+      function showConfirmDialog({ title, message, buttons }) {
+        document.getElementById('confirm-title').textContent = title;
+        document.getElementById('confirm-message').textContent = message;
+
+        const actionsEl = document.getElementById('confirm-actions');
+        actionsEl.innerHTML = '';
+
+        buttons.forEach((btnCfg) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = btnCfg.label;
+          btn.className = btnCfg.className;
+          btn.addEventListener('click', () => {
+            closeModal('modal-confirm');
+            if (typeof btnCfg.onClick === 'function') {
+              btnCfg.onClick();
+            }
+          });
+          actionsEl.appendChild(btn);
+        });
+
+        openModal('modal-confirm');
+      }
+
+      function confirmDeleteEntry(id) {
+        const item = entries.find((e) => e.id === id);
+        if (!item) return;
+
+        showConfirmDialog({
+          title: 'Elimina opera',
+          message: `Vuoi davvero eliminare "${item.title}" dalla tua libreria? L'azione non è reversibile.`,
+          buttons: [
+            {
+              label: 'Annulla',
+              className: 'w-full sm:w-auto px-4 py-2 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition'
+            },
+            {
+              label: 'Elimina definitivamente',
+              className: 'w-full sm:w-auto px-4 py-2 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-500 transition',
+              onClick: () => {
+                entries = entries.filter((e) => e.id !== id);
+                saveEntries();
+                closeModal('modal-detail');
+                refreshUI();
+                showToast(`"${item.title}" eliminato.`, 'info');
+              }
+            }
+          ]
+        });
+      }
+
+      function confirmClearExamples() {
+        const count = entries.filter((e) => e.isExample).length;
+        if (!count) return;
+
+        showConfirmDialog({
+          title: 'Svuota opere di esempio',
+          message: `Verranno rimosse le ${count} opere di esempio precaricate. Le tue opere personali resteranno intatte.`,
+          buttons: [
+            {
+              label: 'Annulla',
+              className: 'w-full sm:w-auto px-4 py-2 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition'
+            },
+            {
+              label: 'Svuota esempi',
+              className: 'w-full sm:w-auto px-4 py-2 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 transition',
+              onClick: () => {
+                entries = entries.filter((e) => !e.isExample);
+                saveEntries();
+                refreshUI();
+                showToast('Opere di esempio rimosse!', 'success');
+              }
+            }
+          ]
+        });
+      }
+
+      function confirmClearAllEntries() {
+        if (entries.length === 0) {
+          showToast('La lista è già vuota.', 'info');
+          return;
+        }
+
+        showConfirmDialog({
+          title: 'Svuota tutta la lista',
+          message: `Stai per eliminare tutte le ${entries.length} opere salvate nella libreria. Assicurati di aver esportato un backup .json se vuoi conservarle.`,
+          buttons: [
+            {
+              label: 'Annulla',
+              className: 'w-full sm:w-auto px-4 py-2 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition'
+            },
+            {
+              label: 'Svuota tutto',
+              className: 'w-full sm:w-auto px-4 py-2 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-500 transition',
+              onClick: () => {
+                entries = [];
+                saveEntries();
+                refreshUI();
+                showToast('Tutte le opere sono state rimosse.', 'info');
+              }
+            }
+          ]
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+       * 9. BACKUP JSON (ESPORTA / IMPORTA) & DOWNLOAD APP HTML
+       * -------------------------------------------------------------------- */
+      function sanitizeImportedEntry(raw) {
+        if (!raw || typeof raw !== 'object') return null;
+
+        const rawTitle = raw.title ?? raw.titolo;
+        if (!rawTitle || !String(rawTitle).trim()) return null;
+
+        const rawCategory = String(raw.category ?? raw.categoria ?? '').trim().toLowerCase();
+        const categoryMap = {
+          'serie tv': 'Serie TV',
+          'serietv': 'Serie TV',
+          'serie': 'Serie TV',
+          'film': 'Film',
+          'movie': 'Film',
+          'anime': 'Anime',
+          'libri': 'Libri',
+          'libro': 'Libri',
+          'manga': 'Manga'
+        };
+        const validCategory =
+          CATEGORIES.find((c) => c.toLowerCase() === rawCategory) ||
+          categoryMap[rawCategory] ||
+          'Serie TV';
+
+        const rawMyStatus = String(raw.myStatus ?? raw.userStatus ?? raw.statoUtente ?? '').trim().toLowerCase();
+        const validMyStatus =
+          Object.keys(MY_STATUS_META).find((s) => s.toLowerCase() === rawMyStatus) || 'In corso';
+
+        const rawWorkStatus = String(raw.workStatus ?? raw.statoOpera ?? '').trim().toLowerCase();
+        const validWorkStatus =
+          validCategory === 'Film'
+            ? 'Finito per sempre'
+            : Object.keys(WORK_STATUS_META).find((w) => w.toLowerCase() === rawWorkStatus) || 'Finito per sempre';
+
+        const rawRatingVal = raw.rating !== undefined ? raw.rating : raw.voto;
+        let validRating = null;
+        if (rawRatingVal !== null && rawRatingVal !== undefined && rawRatingVal !== '' && !Number.isNaN(Number(rawRatingVal))) {
+          validRating = Math.min(10, Math.max(0, Math.round(Number(rawRatingVal) * 2) / 2));
+        }
+
+        const rawShortWord = raw.shortWord ?? raw.tag ?? raw.parola ?? raw.descrizioneCorta ?? '';
+        const rawProgress = raw.progress ?? raw.progresso ?? '';
+        const rawDescription = raw.description ?? raw.longDesc ?? raw.descrizione ?? raw.descrizioneLunga ?? '';
+
+        return {
+          id: typeof raw.id === 'string' && raw.id ? raw.id : generateId(),
+          title: String(rawTitle).trim().slice(0, 140),
+          category: validCategory,
+          rating: validRating,
+          shortWord: sanitizeSingleWord(rawShortWord),
+          myStatus: validMyStatus,
+          workStatus: validWorkStatus,
+          progress: rawProgress ? String(rawProgress).trim().slice(0, 60) : '',
+          description: rawDescription ? String(rawDescription).trim() : '',
+          isExample: Boolean(raw.isExample),
+          createdAt: Number(raw.createdAt) || Date.now(),
+          updatedAt: Number(raw.updatedAt) || Date.now()
+        };
+      }
+
+      function exportBackupJSON() {
+        try {
+          const payload = {
+            app: 'MediaLog',
+            version: 1,
+            exportedAt: new Date().toISOString(),
+            totalEntries: entries.length,
+            entries
+          };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          const dateStr = new Date().toISOString().slice(0, 10);
+          a.href = url;
+          a.download = `medialog-backup-${dateStr}.json`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('Backup .json esportato con successo!', 'success');
+        } catch (err) {
+          showToast('Errore durante l’esportazione del backup.', 'error');
+        }
+      }
+
+      function handleImportFile(event) {
+        const file = event.target.files && event.target.files[0];
+        event.target.value = '';
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function (loadEvent) {
+          try {
+            const parsed = JSON.parse(loadEvent.target.result);
+            const rawList = Array.isArray(parsed)
+              ? parsed
+              : parsed && Array.isArray(parsed.entries)
+              ? parsed.entries
+              : parsed && Array.isArray(parsed.items)
+              ? parsed.items
+              : parsed && Array.isArray(parsed.data)
+              ? parsed.data
+              : null;
+
+            if (!rawList) {
+              showToast('Formato file JSON non valido.', 'error');
+              return;
+            }
+
+            const validItems = rawList.map(sanitizeImportedEntry).filter(Boolean);
+            if (validItems.length === 0) {
+              showToast('Nessuna opera valida trovata nel file.', 'error');
+              return;
+            }
+
+            showConfirmDialog({
+              title: 'Importa Backup JSON',
+              message: `Trovate ${validItems.length} opere valide nel file. Vuoi unirle alle opere attuali oppure sostituire completamente l'archivio?`,
+              buttons: [
+                {
+                  label: 'Annulla',
+                  className: 'w-full sm:w-auto px-4 py-2 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition'
+                },
+                {
+                  label: 'Unisci (Aggiungi)',
+                  className: 'w-full sm:w-auto px-4 py-2 rounded-xl text-sm font-semibold text-indigo-600 dark:text-indigo-300 bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/25 transition',
+                  onClick: () => {
+                    const existingIds = new Set(entries.map((e) => e.id));
+                    validItems.forEach((item) => {
+                      const entryToInsert = existingIds.has(item.id)
+                        ? { ...item, id: generateId() }
+                        : item;
+                      entries.unshift(entryToInsert);
+                    });
+                    saveEntries();
+                    refreshUI();
+                    showToast(`Importate ${validItems.length} opere!`, 'success');
+                  }
+                },
+                {
+                  label: 'Sostituisci tutto',
+                  className: 'w-full sm:w-auto px-4 py-2 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 transition',
+                  onClick: () => {
+                    entries = validItems;
+                    saveEntries();
+                    refreshUI();
+                    showToast(`Archivio sostituito con ${validItems.length} opere!`, 'success');
+                  }
+                }
+              ]
+            });
+          } catch (err) {
+            showToast('Errore nella lettura del file JSON.', 'error');
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      function downloadStandaloneAppHTML() {
+        try {
+          const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+          const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'MediaLog.html';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('File MediaLog.html scaricato!', 'success');
+        } catch (err) {
+          showToast('Errore durante il download del file.', 'error');
+        }
+      }
+
+      function initPWA() {
+        try {
+          const manifest = {
+            name: 'MediaLog — Archivio Personale',
+            short_name: 'MediaLog',
+            description: 'Catalogo personale per Serie TV, Film, Anime, Libri e Manga con Sync Cloud',
+            start_url: '.',
+            display: 'standalone',
+            background_color: '#090d16',
+            theme_color: '#6366f1',
+            icons: [
+              {
+                src: "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%236366f1'/%3E%3Cpath d='M160 128a32 32 0 0132-32h128a32 32 0 0132 32v288l-96-48-96 48V128z' fill='none' stroke='%23ffffff' stroke-width='36' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
+                sizes: '512x512',
+                type: 'image/svg+xml',
+                purpose: 'any maskable'
+              }
+            ]
+          };
+          const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+          const manifestURL = URL.createObjectURL(manifestBlob);
+          const linkEl = document.createElement('link');
+          linkEl.rel = 'manifest';
+          linkEl.href = manifestURL;
+          document.head.appendChild(linkEl);
+        } catch (err) {
+          // Ignora se non supportato
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+          e.preventDefault();
+          deferredInstallPrompt = e;
+          const nativeBox = document.getElementById('native-install-box');
+          if (nativeBox) nativeBox.classList.remove('hidden');
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+       * 10. NOTIFICHE TOAST
+       * -------------------------------------------------------------------- */
+      function showToast(message, type = 'info') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+
+        const colorClasses =
+          type === 'success'
+            ? 'bg-emerald-600 text-white border-emerald-500'
+            : type === 'error'
+            ? 'bg-rose-600 text-white border-rose-500'
+            : 'bg-slate-900 dark:bg-slate-800 text-white border-slate-700';
+
+        toast.className = `pointer-events-auto flex items-center justify-between gap-3 px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold border shadow-xl transition-all duration-200 translate-y-2 opacity-0 ${colorClasses}`;
+        toast.innerHTML = `
+          <span>${escapeHTML(message)}</span>
+          <button type="button" aria-label="Chiudi notifica" class="opacity-75 hover:opacity-100 font-bold text-base leading-none">&times;</button>
+        `;
+
+        const removeToast = () => {
+          toast.classList.add('opacity-0', 'translate-y-2');
+          setTimeout(() => {
+            if (toast.parentNode) toast.parentNode.removeChild(toast);
+          }, 220);
+        };
+
+        toast.querySelector('button').addEventListener('click', removeToast);
+        container.appendChild(toast);
+
+        requestAnimationFrame(() => {
+          toast.classList.remove('translate-y-2', 'opacity-0');
+        });
+
+        setTimeout(removeToast, 3400);
+      }
+
+      /* ----------------------------------------------------------------------
+       * 11. COLLEGAMENTO EVENTI (EVENT LISTENERS)
+       * -------------------------------------------------------------------- */
+      function bindEvents() {
+        // Cambio Tema
+        document.getElementById('btn-theme-toggle').addEventListener('click', toggleTheme);
+
+        // Navigazione App Tab (Desktop + Bottom Dock)
+        document.querySelectorAll('[data-app-tab]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            setAppTab(btn.getAttribute('data-app-tab'));
+          });
+        });
+
+        // Apertura Modale Aggiungi Opera
+        document.getElementById('btn-open-add').addEventListener('click', openAddModal);
+        document.getElementById('btn-dock-add').addEventListener('click', openAddModal);
+        document.getElementById('btn-empty-add').addEventListener('click', openAddModal);
+
+        // Sync Cloud JSONBin.io
+        document.getElementById('btn-cloud-sync').addEventListener('click', () => {
+          updateSyncModalView();
+          openModal('modal-sync');
+        });
+        document.getElementById('btn-stats-sync').addEventListener('click', () => {
+          updateSyncModalView();
+          openModal('modal-sync');
+        });
+
+        document.getElementById('tab-sync-create').addEventListener('click', () => switchSyncSetupTab('create'));
+        document.getElementById('tab-sync-link').addEventListener('click', () => switchSyncSetupTab('link'));
+
+        document.getElementById('btn-create-cloud-bin').addEventListener('click', () => {
+          const key = document.getElementById('input-create-master-key').value;
+          createCloudBin(key);
+        });
+
+        document.getElementById('btn-link-cloud-bin').addEventListener('click', () => {
+          linkAndPullCloudBin({
+            quickCode: document.getElementById('input-quick-sync-code').value,
+            masterKey: document.getElementById('input-link-master-key').value,
+            binId: document.getElementById('input-link-bin-id').value
+          });
+        });
+
+        document.getElementById('btn-copy-quick-code').addEventListener('click', () => {
+          const code = document.getElementById('display-quick-sync-code').value;
+          copyTextToClipboard(code, 'Codice Rapido copiato! Incollalo sull’altro dispositivo.');
+        });
+
+        document.getElementById('btn-sync-now').addEventListener('click', () => {
+          pullFromCloud(true);
+        });
+
+        document.getElementById('btn-force-push').addEventListener('click', () => {
+          pushToCloud(true);
+        });
+
+        document.getElementById('btn-disconnect-cloud').addEventListener('click', confirmDisconnectCloud);
+
+        // Installa / Scarica App
+        document.getElementById('btn-install-app').addEventListener('click', () => openModal('modal-install'));
+        document.getElementById('btn-stats-install').addEventListener('click', () => openModal('modal-install'));
+        document.getElementById('btn-download-html').addEventListener('click', downloadStandaloneAppHTML);
+        document.getElementById('btn-trigger-native-install').addEventListener('click', async () => {
+          if (!deferredInstallPrompt) return;
+          deferredInstallPrompt.prompt();
+          await deferredInstallPrompt.userChoice;
+          deferredInstallPrompt = null;
+        });
+
+        // Svuota esempi e Svuota lista
+        document.getElementById('btn-clear-examples').addEventListener('click', confirmClearExamples);
+        document.getElementById('btn-clear-all').addEventListener('click', confirmClearAllEntries);
+        document.getElementById('btn-stats-clear').addEventListener('click', confirmClearAllEntries);
+
+        // Esporta / Importa Backup JSON
+        document.getElementById('btn-export').addEventListener('click', exportBackupJSON);
+        document.getElementById('btn-stats-export').addEventListener('click', exportBackupJSON);
+        document.getElementById('input-import-file').addEventListener('change', handleImportFile);
+
+        // Statistiche cliccabili come filtro rapido per "Il mio stato"
+        document.querySelectorAll('.stat-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            const status = card.getAttribute('data-stat-filter');
+            if (status === 'ALL') {
+              filters.myStatus = 'ALL';
+            } else {
+              filters.myStatus = filters.myStatus === status ? 'ALL' : status;
+            }
+            document.getElementById('filter-my-status').value = filters.myStatus;
+            refreshUI();
+          });
+        });
+
+        // Pillole categorie
+        document.getElementById('category-pills').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-cat-pill]');
+          if (!btn) return;
+          filters.category = btn.getAttribute('data-cat-pill');
+          refreshUI();
+        });
+
+        // Ricerca istantanea
+        const searchInput = document.getElementById('filter-search');
+        const clearSearchBtn = document.getElementById('btn-clear-search');
+        searchInput.addEventListener('input', (e) => {
+          filters.search = e.target.value;
+          clearSearchBtn.classList.toggle('hidden', !filters.search);
+          renderCards();
+        });
+        clearSearchBtn.addEventListener('click', () => {
+          searchInput.value = '';
+          filters.search = '';
+          clearSearchBtn.classList.add('hidden');
+          renderCards();
+        });
+
+        // Tendine filtri e ordinamento
+        document.getElementById('filter-my-status').addEventListener('change', (e) => {
+          filters.myStatus = e.target.value;
+          refreshUI();
+        });
+        document.getElementById('filter-work-status').addEventListener('change', (e) => {
+          filters.workStatus = e.target.value;
+          renderCards();
+        });
+        document.getElementById('filter-tag').addEventListener('change', (e) => {
+          filters.tag = e.target.value;
+          renderCards();
+        });
+        document.getElementById('filter-sort').addEventListener('change', (e) => {
+          filters.sort = e.target.value;
+          renderCards();
+        });
+
+        // Reset filtri
+        const resetAllFilters = () => {
+          filters = {
+            category: 'ALL',
+            search: '',
+            myStatus: 'ALL',
+            workStatus: 'ALL',
+            tag: 'ALL',
+            sort: 'recent'
+          };
+          searchInput.value = '';
+          clearSearchBtn.classList.add('hidden');
+          document.getElementById('filter-my-status').value = 'ALL';
+          document.getElementById('filter-work-status').value = 'ALL';
+          document.getElementById('filter-tag').value = 'ALL';
+          document.getElementById('filter-sort').value = 'recent';
+          refreshUI();
+        };
+
+        document.getElementById('btn-reset-filters').addEventListener('click', resetAllFilters);
+        document.getElementById('btn-empty-reset').addEventListener('click', resetAllFilters);
+
+        // Interazioni sulle schede nella griglia (click scheda, modifica, elimina, +1 progresso)
+        document.getElementById('cards-grid').addEventListener('click', (e) => {
+          const actionBtn = e.target.closest('[data-action]');
+          if (actionBtn) {
+            e.stopPropagation();
+            const action = actionBtn.getAttribute('data-action');
+            const id = actionBtn.getAttribute('data-id');
+            if (action === 'edit') openEditModal(id);
+            if (action === 'delete') confirmDeleteEntry(id);
+            if (action === 'inc-progress') {
+              const target = entries.find((item) => item.id === id);
+              if (target && target.progress) {
+                const updatedProgress = incrementProgressText(target.progress);
+                if (updatedProgress) {
+                  target.progress = updatedProgress;
+                  target.updatedAt = Date.now();
+                  saveEntries();
+                  refreshUI();
+                  showToast(`Progresso aggiornato: ${updatedProgress}`, 'success');
+                }
+              }
+            }
+            return;
+          }
+
+          const cardEl = e.target.closest('[data-card-id]');
+          if (cardEl) {
+            openDetailModal(cardEl.getAttribute('data-card-id'));
+          }
+        });
+
+        // Chiusura modali tramite pulsanti [data-close-modal]
+        document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            closeModal(btn.getAttribute('data-close-modal'));
+          });
+        });
+
+        // Chiusura modali cliccando sullo sfondo
+        ['modal-form', 'modal-detail', 'modal-confirm', 'modal-install', 'modal-sync'].forEach((modalId) => {
+          const modalEl = document.getElementById(modalId);
+          modalEl.addEventListener('click', (e) => {
+            if (e.target === modalEl) {
+              closeModal(modalId);
+            }
+          });
+        });
+
+        // Tasto ESC chiude le modali aperte
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            ['modal-confirm', 'modal-form', 'modal-detail', 'modal-install', 'modal-sync'].forEach((id) => {
+              const el = document.getElementById(id);
+              if (el && !el.classList.contains('hidden')) {
+                closeModal(id);
+              }
+            });
+          }
+        });
+
+        // Azioni nella modale dettaglio
+        document.getElementById('btn-detail-edit').addEventListener('click', () => {
+          if (!activeDetailId) return;
+          const idToEdit = activeDetailId;
+          closeModal('modal-detail');
+          openEditModal(idToEdit);
+        });
+        document.getElementById('btn-detail-delete').addEventListener('click', () => {
+          if (!activeDetailId) return;
+          confirmDeleteEntry(activeDetailId);
+        });
+
+        // Selettore categoria nel form
+        document.getElementById('field-category-group').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-form-category]');
+          if (!btn) return;
+          formState.category = btn.getAttribute('data-form-category');
+          renderFormCategorySelector();
+        });
+
+        // Controlli voto nel form
+        const slider = document.getElementById('field-rating-slider');
+        const numInput = document.getElementById('field-rating-number');
+        const unratedCheck = document.getElementById('field-unrated');
+
+        slider.addEventListener('input', (e) => {
+          syncRatingUI(e.target.value, false);
+        });
+        numInput.addEventListener('change', (e) => {
+          syncRatingUI(e.target.value, false);
+        });
+        unratedCheck.addEventListener('change', (e) => {
+          syncRatingUI(numInput.value, e.target.checked);
+        });
+
+        document.getElementById('quick-rating-buttons').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-quick-rating]');
+          if (!btn) return;
+          unratedCheck.checked = false;
+          syncRatingUI(btn.getAttribute('data-quick-rating'), false);
+        });
+
+        // Selettore parola chiave predefinita o personalizzata
+        document.getElementById('predefined-words-grid').addEventListener('click', (e) => {
+          const pill = e.target.closest('[data-word-pill]');
+          if (!pill) return;
+          const word = pill.getAttribute('data-word-pill');
+          formState.shortWord = formState.shortWord === word ? '' : word;
+          document.getElementById('field-custom-word').value = '';
+          renderFormWordSelector();
+        });
+
+        document.getElementById('btn-apply-custom-word').addEventListener('click', () => {
+          const customInput = document.getElementById('field-custom-word');
+          const sanitized = sanitizeSingleWord(customInput.value);
+          if (!sanitized) {
+            showToast('Inserisci almeno una parola valida.', 'error');
+            customInput.focus();
+            return;
+          }
+          formState.shortWord = sanitized;
+          customInput.value = '';
+          renderFormWordSelector();
+        });
+
+        // Submit Form
+        document.getElementById('entry-form').addEventListener('submit', handleFormSubmit);
+
+        // Sincronizzazione automatica al ritorno in primo piano della finestra/app
+        window.addEventListener('focus', () => {
+          if (isCloudConnected()) pullFromCloud(false);
+        });
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible' && isCloudConnected()) {
+            pullFromCloud(false);
+          }
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+       * 12. AVVIO APPLICAZIONE
+       * -------------------------------------------------------------------- */
+      initTheme();
+      initPWA();
+      loadLocalEntries();
+      loadCloudConfig();
+      bindEvents();
+      refreshUI();
+
+      if (isCloudConnected()) {
+        setSyncIndicatorState('active');
+        pullFromCloud(false);
+      } else {
+        setSyncIndicatorState('offline');
+      }
+    })();
+  </script>
+</body>
+</html>
