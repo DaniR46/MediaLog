@@ -4,27 +4,15 @@ MediaLog è una Web App personale, leggera e reattiva per catalogare, valutare e
 
 🌐 Apri l'App Live: https://danir46.github.io/MediaLog
 
-✨ Funzionalità Principali
+## Funzionalità principali
 
-* Catalogo Completo: Gestisci in un unico posto Serie TV, Film, Anime, Libri e Manga.
-
-* Valutazione da 0 a 10: Assegna un voto con scatti di 0.5 tramite slider o tasti rapidi, oppure lascia l'opera come Non ancora votato.
-
-* Parola Chiave Rapida: Riassumi ogni opera con una singola parola predefinita (Capolavoro, Epico, Coinvolgente, Lento, Droppabile, ecc.) o personalizzata.
-
-* Tracciamento Stato & Progresso:
-
-	* Il tuo stato: Da iniziare, In corso, In pari, Finito, Droppato.
-
-	* Stato di pubblicazione: Finito per sempre, Deve ancora uscire qualcosa, In pausa, Non ancora uscito (nascosto automaticamente per i Film).
-
-	* Avanzamento rapido +1: Aggiorna episodi, capitoli o pagine direttamente dalla scheda.
-
-* Filtri Istantanei & Statistiche: Ricerca in tempo reale, filtri combinabili, ordinamento per voto/titolo e pannello statistiche con medie per categoria.
-
-* Sincronizzazione Cloud (PC ↔ Mobile): Collegamento bidirezionale tramite JSONBin.io API v3 per mantenere la libreria allineata su tutti i dispositivi.
-
-* Backup Locale: Esportazione e importazione completa dell'archivio in formato .json.
+- **Catalogazione completa:** Gestione per categoria, stato di avanzamento (*In corso*, *Completato*, *Da iniziare*, *In pausa*, *Abbandonato*), stato di pubblicazione, voto da 0 a 10, parola chiave e recensione personale.
+- **Copertine automatiche e adattive:** Ricerca automatica delle locandine su database multipli (AniList, MyAnimeList/Jikan, TVMaze, iTunes, OpenLibrary, Google Books, Wikipedia), abbinamento automatico durante l'importazione `.json`, completamento massivo con un clic (*Trova copertine*) e adattamento proporzionale alle dimensioni reali dell'immagine senza ritagli.
+- **Filtri avanzati & Tag:** Ricerca per testo, categoria, stato e tag/generi personalizzabili.
+- **Pesca a caso (Random Picker):** Estrazione casuale di un titolo dalla libreria (anche filtrato per categoria o genere) per decidere cosa iniziare.
+- **Date, Rewatch & Statistiche:** Tracciamento delle date di inizio e fine, contatore di rewatch/riletture, media voti e riepilogo dei titoli completati nell'anno corrente.
+- **Scheda Condivisibile PNG:** Esportazione di un'immagine grafica con copertina, voto e recensione pronta da inviare su chat e social.
+- **Sincronizzazione Cloud & Backup:** Archiviazione locale istantanea (`localStorage`), sincronizzazione bidirezionale tra PC e mobile tramite **JSONBin.io** (con *Codice Rapido* e supporto sia per Master Key che Access Key) ed esportazione/importazione manuale in formato `.json`.
 
 🔒 Privacy e Sicurezza
 
